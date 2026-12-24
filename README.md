@@ -14,6 +14,10 @@
 
 Un toucher sur le lien ci-dessus ouvre la page de téléchargement, puis un toucher sur le gros bouton télécharge l'APK signé. Ouvre ensuite le fichier sur ton téléphone Android et autorise l'installation si Android le demande. Android 8.0 ou plus récent, aucun compte requis.
 
+### [🍎 Version iOS (iPhone) — ouvrir dans Safari](https://raw.githack.com/momologangame-code/mes-ia/main/ios/index.html)
+
+Sur iPhone, ouvre ce lien dans **Safari**, touche **Partager**, puis **Sur l’écran d’accueil**.
+
 
 ## 🍎 Option iOS (iPhone)
 
