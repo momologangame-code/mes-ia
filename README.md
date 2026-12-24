@@ -5,6 +5,12 @@
 ![Licence](https://img.shields.io/badge/licence-MIT-blue)
 ![Open source](https://img.shields.io/badge/open%20source-oui-22c55e)
 
+## ⬇️ Télécharger l'application
+
+### [📱 Télécharger Mes-IA-v1.0.apk](https://github.com/momologangame-code/mes-ia/releases/download/v1.0/Mes-IA-v1.0.apk)
+
+Un toucher sur le lien ci-dessus télécharge directement l'APK. Ouvre ensuite le fichier sur ton téléphone Android et autorise l'installation si Android le demande. Android 8.0 ou plus récent, aucun compte requis.
+
 **Toutes tes IA au même endroit.** Mes IA réunit tes assistants et outils d'intelligence artificielle dans une grille épurée : juste les logos, leur nom en dessous, et un toucher pour ouvrir l'application installée ou le site.
 
 L'application est née d'une idée simple : ne plus chercher ses IA dans le tiroir d'applications. On ouvre Mes IA, on touche un logo, on y est.
@@ -40,7 +46,7 @@ La détection ne retient que de vraies IA et chatbots : applications officielles
 
 ## Installation
 
-1. Télécharge l'APK `Mes-IA-v1.0.apk` depuis les versions publiées ou compile-le toi-même (ci-dessous).
+1. Télécharge l'APK en un toucher : [Mes-IA-v1.0.apk](https://github.com/momologangame-code/mes-ia/releases/download/v1.0/Mes-IA-v1.0.apk) (ou compile-le toi-même, ci-dessous).
 2. Ouvre le fichier sur ton téléphone Android et autorise l'installation si Android le demande.
 3. Lance **Mes IA** : tes applications d'IA installées apparaissent automatiquement.
 
