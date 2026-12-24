@@ -2,14 +2,14 @@
 
 > **Mes IA réunit toutes tes IA au même endroit : juste les logos, un tap ouvre l'application. C'est automatique : au départ la grille est vide, puis les IA installées sur ton téléphone sont détectées et ajoutées toutes seules, et retirées toutes seules si tu les désinstalles. Aucune IA n'est pré-remplie, rien à configurer.**
 
-![Version](https://img.shields.io/badge/version-1.2-22c3ee)
+![Version](https://img.shields.io/badge/version-1.3-22c3ee)
 ![Plateforme](https://img.shields.io/badge/Android-8.0%2B-3ddc84)
 ![Licence](https://img.shields.io/badge/licence-MIT-blue)
 ![Open source](https://img.shields.io/badge/open%20source-oui-22c55e)
 
 ## ⬇️ Télécharger l'application
 
-### [📱 Télécharger Mes-IA-v1.2.apk](https://raw.githack.com/momologangame-code/mes-ia/f4f632a10ddfd3adab6edcf1c4b4c82e4447e13f/telecharger.html)
+### [📱 Télécharger Mes-IA-v1.3.apk](https://raw.githack.com/momologangame-code/mes-ia/e6989c6d0fcff36043e19313dbde7f461a0d5895/telecharger.html)
 
 Un toucher sur le lien ci-dessus ouvre la page de téléchargement, puis un toucher sur le gros bouton télécharge l'APK signé. Ouvre ensuite le fichier sur ton téléphone Android et autorise l'installation si Android le demande. Android 8.0 ou plus récent, aucun compte requis.
 
@@ -47,7 +47,7 @@ L'application est née d'une idée simple : ne plus chercher ses IA dans le tiro
 
 Muse, ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, Mistral, DeepSeek, Meta AI, Qwen, Kimi, Poe, Character.AI, Hugging Face, Cursor, Creadex, PixVerse, Kling AI, CapCut, Midjourney, Runway, Pika, Luma, Hailuo, Leonardo, DALL·E, Stable Diffusion, Suno, ElevenLabs, Canva, OneChat AI, Grokbot, plus 12 motifs : étincelles, robot, cerveau, baguette, vidéo, musique, image, code, voix, globe, éclair et orbite.
 
-Chaque logo est dessiné en SVG dans le code, avec ses petits détails animés : les ciseaux de CapCut qui coupent, la baleine de DeepSeek qui souffle des gouttelettes, le M de Mistral en carrés oranges, l'hexagone de ChatGPT qui tourne, les rayons de Claude, et bien d'autres.
+Chaque logo est dessiné en SVG dans le code, avec ses petits détails animés : le petit bonhomme Muse qui cligne des yeux avec son étoile, les ciseaux de CapCut qui coupent, la baleine de DeepSeek qui souffle des gouttelettes, le M de Mistral en carrés oranges, l'hexagone de ChatGPT qui tourne, les rayons de Claude, et bien d'autres.
 
 ### Détection automatique, en toute sécurité
 
@@ -55,7 +55,7 @@ La détection ne retient que de vraies IA et chatbots : applications officielles
 
 ## Installation
 
-1. Télécharge l'APK en un toucher : [Mes-IA-v1.2.apk](https://raw.githack.com/momologangame-code/mes-ia/f4f632a10ddfd3adab6edcf1c4b4c82e4447e13f/telecharger.html) (ou compile-le toi-même, ci-dessous).
+1. Télécharge l'APK en un toucher : [Mes-IA-v1.3.apk](https://raw.githack.com/momologangame-code/mes-ia/e6989c6d0fcff36043e19313dbde7f461a0d5895/telecharger.html) (ou compile-le toi-même, ci-dessous).
 2. Ouvre le fichier sur ton téléphone Android et autorise l'installation si Android le demande.
 3. Lance **Mes IA Public** (étoile cyan) : la grille démarre vide et se remplit toute seule avec tes applications d'IA installées, détectées automatiquement.
 
@@ -77,7 +77,7 @@ export KEY_PASSWORD='ton-mot-de-passe'
 ./build-apk.sh
 ```
 
-Le script produit `Mes-IA-v1.2.apk` à la racine du projet. La clé de signature n'est **jamais** incluse dans ce dépôt : crée ton propre keystore pour signer tes builds.
+Le script produit `Mes-IA-v1.3.apk` à la racine du projet. La clé de signature n'est **jamais** incluse dans ce dépôt : crée ton propre keystore pour signer tes builds.
 
 ## Tests
 
