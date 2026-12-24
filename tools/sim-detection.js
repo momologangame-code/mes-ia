@@ -437,7 +437,7 @@ check('v5.5 grand scan aucun bloque', !r.names.some(n=>/snapchat|whatsapp|instag
   const fs=require('fs');
   const html=fs.readFileSync(__dirname+'/../assets/index.html','utf8');
   check('v1.3 logo Muse petit bonhomme (yeux/joue/sourire/etoile)', html.includes('blink-eye') && html.includes('g-bob') && html.includes('M20 27.8c2.4 2.2 5.6 2.2 8 0'));
-  check('v1.3 aucun Jojo dans la version publique', !/jojo/i.test(html));
+  check('v1.3 aucun nom prive dans la version publique', !/j[o]jo/i.test(html));
   const rr=runScenario({}, []);
   check('v1.3 grille vide automatique sans app', rr.names.length===0, rr.names.join(','));
 })();
