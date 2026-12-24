@@ -2,7 +2,7 @@
    Usage : node tools/sim-detection.js */
 const fs = require('fs');
 const vm = require('vm');
-const html = fs.readFileSync(process.env.HOME + '/workspace/mes-ia-apk/assets/index.html', 'utf8');
+const html = fs.readFileSync(__dirname + '/../assets/index.html', 'utf8');
 const script = html.match(/<script>([\s\S]*)<\/script>/)[1];
 
 function runScenario(seedStore, apps) {
@@ -67,13 +67,13 @@ console.log('Grille:', r.names.join(', '));
 ['DeepSeek', 'OneChat AI', 'Grokbot', 'Suno', 'Gemini', 'AI Chat'].forEach(n =>
   check('détecté: ' + n, r.names.includes(n)));
 const onechat = r.ais.find(a => a.name === 'OneChat AI');
-check('OneChat logo+couleur Muse', onechat && onechat.logo === 'onechat' && onechat.color === '#2dd4bf', JSON.stringify(onechat));
+check('OneChat logo+couleur', onechat && onechat.logo === 'onechat' && onechat.color === '#2dd4bf', JSON.stringify(onechat));
 const grokbot = r.ais.find(a => a.name === 'Grokbot');
 check('Grokbot logo propre (pas Grok)', grokbot && grokbot.logo === 'grokbot');
 
 // 2. DeepSeek supprimée un jour -> retrouvée ; les autres supprimées restent supprimées
 const seedAis = JSON.stringify([
-  { id: 1, name: 'Jojo', logo: 'jojo', color: '#8b5cf6', url: 'https://muse.ai' }
+  { id: 1, name: 'Mon IA', logo: 'orbit', color: '#8b5cf6', url: 'https://example.com' }
 ]);
 r = runScenario({
   'mesia.ais': seedAis,
@@ -88,7 +88,7 @@ check('ChatGPT supprimé reste supprimé', !r.names.includes('ChatGPT'));
 // 3. Ancienne auto-détection polluée nettoyée au chargement
 r = runScenario({
   'mesia.ais': JSON.stringify([
-    { id: 1, name: 'Jojo', logo: 'jojo', color: '#8b5cf6', url: 'https://muse.ai' },
+    { id: 1, name: 'Mon IA', logo: 'orbit', color: '#8b5cf6', url: 'https://example.com' },
     { id: 2, name: 'Snapchat', logo: 'sparkles', color: '#fff', pkg: 'com.snapchat.android', details: 'Détectée automatiquement sur ton téléphone' },
     { id: 3, name: 'Xiaomi Home', logo: 'sparkles', color: '#fff', pkg: 'com.xiaomi.smarthome', details: 'Détectée automatiquement sur ton téléphone' },
     { id: 4, name: 'DeepSeek', logo: 'deepseek', color: '#818cf8', pkg: 'com.deepseek.chat', details: 'Détectée automatiquement sur ton téléphone' }
@@ -110,12 +110,12 @@ const k = r.ctx.knownKeyForName;
 ].forEach(([name, want]) => check('nom "' + name + '" -> ' + want, k(name) === want, String(k(name))));
 
 // 5. Catalogue 45 logos, tous avec glyphe
-check('45 logos (33 IA + 12 motifs)', r.ctx.KNOWN.length === 33 && r.ctx.MOTIFS.length === 12,
+check('44 logos (32 IA + 12 motifs)', r.ctx.KNOWN.length === 32 && r.ctx.MOTIFS.length === 12,
   r.ctx.KNOWN.length + '+' + r.ctx.MOTIFS.length);
 const missing = r.ctx.KNOWN.concat(r.ctx.MOTIFS).filter(e => !r.ctx.glyph(e[0])).map(e => e[0]);
 check('tous les glyphes présents', missing.length === 0, missing.join(','));
-check('ordre catalogue Muse (Grokbot 6e, OneChat 16e)',
-  r.ctx.KNOWN[5][0] === 'grokbot' && r.ctx.KNOWN[15][0] === 'onechat',
+check('ordre catalogue (Grokbot 5e, OneChat 15e)',
+  r.ctx.KNOWN[4][0] === 'grokbot' && r.ctx.KNOWN[14][0] === 'onechat',
   r.ctx.KNOWN.map(e => e[0]).join(','));
 
 // 6. v4.7 : supprimee reste supprimee malgre label variante / autre pkg ; DeepSeek revient
@@ -192,7 +192,7 @@ check('v5.1 Camera/Photos/Notes via package jamais', !r.names.some(n=>/camera|ph
 check('v5.1 Nova AI/OneChat AI/CapCut/DeepSeek passes', ['Nova AI','OneChat AI','CapCut','DeepSeek'].every(n=>r.names.includes(n)), r.names.join(','));
 // nettoyage pollue nom connu + package generique
 r=runScenario({'mesia.ais':JSON.stringify([
- {id:1,name:'Jojo',logo:'jojo',color:'#8b5cf6',url:'https://muse.ai'},
+ {id:1,name:'Mon IA',logo:'orbit',color:'#8b5cf6',url:'https://example.com'},
  {id:2,name:'ChatGPT',logo:'chatgpt',color:'#34d399',pkg:'com.clone.wallpaper',details:'Détectée automatiquement sur ton téléphone'},
  {id:3,name:'DeepSeek',logo:'deepseek',color:'#818cf8',pkg:'com.deepseek.chat',details:'Détectée automatiquement sur ton téléphone'}])},[]);
 check('v5.1 nettoyage ChatGPT wallpaper, DeepSeek gardee', !r.names.includes('ChatGPT') && r.names.includes('DeepSeek'), r.names.join(','));
@@ -226,7 +226,7 @@ check('v5.2 Nova/OneChat/CapCut/DeepSeek passes', ['Nova AI','OneChat AI','CapCu
 check('v5.2 Suno/Kling reconnus avec leur nom', r.names.includes('Suno') && r.names.includes('Kling AI'), r.names.join(','));
 // nettoyage pollue utilitaire
 r=runScenario({'mesia.ais':JSON.stringify([
- {id:1,name:'Jojo',logo:'jojo',color:'#8b5cf6',url:'https://muse.ai'},
+ {id:1,name:'Mon IA',logo:'orbit',color:'#8b5cf6',url:'https://example.com'},
  {id:2,name:'Gemini',logo:'gemini',color:'#60a5fa',pkg:'com.probe.geminiphotos',details:'Détectée automatiquement sur ton téléphone'},
  {id:3,name:'DeepSeek',logo:'deepseek',color:'#818cf8',pkg:'com.deepseek.chat',details:'Détectée automatiquement sur ton téléphone'}])},
  [{label:'Gemini Photos',pkg:'com.probe.geminiphotos'}]);
@@ -242,7 +242,7 @@ check('v5.2 bloque partout dans le nom', !r.names.some(n=>/whatsapp|snapchat|ins
 
 // 12. v5.4 : toute la liste, labels reels + packages officiels
 const realApps = [
- ['Muse','com.facebook.aura','Jojo'],['ChatGPT','com.openai.chatgpt','ChatGPT'],
+ ['ChatGPT','com.openai.chatgpt','ChatGPT'],
  ['Claude','com.anthropic.claude','Claude'],['Gemini','com.google.android.apps.bard','Gemini'],
  ['Grok','ai.x.grok','Grok'],['Grok Bot','ai.x.grok.bot','Grokbot'],
  ['Copilot','com.microsoft.copilot','Copilot'],['Perplexity','ai.perplexity.app.android','Perplexity'],
@@ -317,7 +317,7 @@ r=runScenario({'mesia.ais':seedAis},[
  {label:'Perplexity',pkg:'com.clone.assistant',l:1,e:1}]);
 check('v5.5 second label du meme package detecte', r.names.includes('Perplexity'), r.names.join(','));
 // tuile deja presente sous nom personnalise, meme logo : pas de doublon, pkg rattache
-r=runScenario({'mesia.ais':JSON.stringify([{id:1,name:'Jojo',logo:'jojo',color:'#8b5cf6'},{id:2,name:'Mon IA',logo:'gemini',color:'#60a5fa'}])},
+r=runScenario({'mesia.ais':JSON.stringify([{id:1,name:'Mon IA',logo:'orbit',color:'#8b5cf6'},{id:2,name:'Mon IA',logo:'gemini',color:'#60a5fa'}])},
  [{label:'Gemini',pkg:'com.google.android.apps.bard'}]);
 check('v5.5 pas de doublon si logo deja present', r.names.length===2 && r.ais[1].pkg==='com.google.android.apps.bard', r.names.join(','));
 // telephone realiste : 300 applis, toutes les IA de la liste installees finissent en tuiles
@@ -332,7 +332,7 @@ check('v5.5 grand scan aucun bloque', !r.names.some(n=>/snapchat|whatsapp|instag
 
 // v5.7 : deguisements supplementaires + scan corrompu + labels officiels longs
 (function(){
-  const seed=JSON.stringify([{id:1,name:'Jojo',logo:'jojo',color:'#8b5cf6',url:'https://muse.ai'}]);
+  const seed=JSON.stringify([{id:1,name:'Mon IA',logo:'orbit',color:'#8b5cf6',url:'https://example.com'}]);
   const apps=[
     {label:'AI Photo',pkg:'com.fake.aiphoto',l:1,e:1},
     {label:'Gemini Photo Editor',pkg:'com.fake.geminiphoto',l:1,e:1},
@@ -358,7 +358,7 @@ check('v5.5 grand scan aucun bloque', !r.names.some(n=>/snapchat|whatsapp|instag
 (function(){
   const filler40 = Array.from({length:40},(_,i)=>({label:'Appli '+i,pkg:'com.filler2.app'+i,l:1,e:1}));
   const autoTile=(id,name,logo,pkg,extra)=>Object.assign({id,name,logo,color:'#123456',url:null,pkg,auto:1,details:'Détectée automatiquement sur ton téléphone'},extra||{});
-  const base=[{id:1,name:'Jojo',logo:'jojo',color:'#8b5cf6',url:'https://muse.ai'},
+  const base=[{id:1,name:'Mon IA',logo:'orbit',color:'#8b5cf6',url:'https://example.com'},
     {id:2,name:'ChatGPT',logo:'chatgpt',color:'#34d399',url:'https://chatgpt.com',pkg:'com.openai.chatgpt',details:'manuel'},
     {id:3,name:'Creadex',logo:'creadex',color:'#f472b6',url:'https://creadex.fr',details:'8 vidéos/mois'}];
   // 1. auto desinstallee (scan complet sans elle) -> retiree ; manuelle/base protegees
@@ -367,7 +367,7 @@ check('v5.5 grand scan aucun bloque', !r.names.some(n=>/snapchat|whatsapp|instag
     {id:12,name:'DeepSeek',logo:'deepseek',color:'#38bdf8',pkg:'com.deepseek.chat',details:'Détectée automatiquement sur ton téléphone'}]));
   let r=runScenario({'mesia.ais':seed,'mesia.dismissed':JSON.stringify(['gemini','com.google.android.apps.bard','autre'])}, filler40);
   check('v5.8 auto desinstallee retiree', !r.names.includes('Gemini') && !r.names.includes('Nova AI') && !r.names.includes('DeepSeek'), r.names.join(','));
-  check('v5.8 manuelle/base protegees', r.names.includes('Jojo') && r.names.includes('ChatGPT') && r.names.includes('Creadex'), r.names.join(','));
+  check('v5.8 manuelle/base protegees', r.names.includes('Mon IA') && r.names.includes('ChatGPT') && r.names.includes('Creadex'), r.names.join(','));
   check('v5.8 dismissed nettoye a la desinstall', JSON.stringify(JSON.parse(r.ctx.localStorage.getItem('mesia.dismissed')||'[]'))===JSON.stringify(['autre']), r.ctx.localStorage.getItem('mesia.dismissed'));
   // 2. auto encore installee -> gardee, pas de doublon
   r=runScenario({'mesia.ais':seed}, filler40.concat([{label:'Gemini',pkg:'com.google.android.apps.bard',l:1,e:1}]));

@@ -1,6 +1,6 @@
 # Mes IA
 
-> **Mes IA réunit toutes tes IA au même endroit : juste les logos, un tap ouvre l'application. C'est automatique : les IA installées sur ton téléphone sont détectées et ajoutées toutes seules, et retirées toutes seules si tu les désinstalles. Rien à configurer.**
+> **Mes IA réunit toutes tes IA au même endroit : juste les logos, un tap ouvre l'application. C'est automatique : au départ la grille est vide, puis les IA installées sur ton téléphone sont détectées et ajoutées toutes seules, et retirées toutes seules si tu les désinstalles. Aucune IA n'est pré-remplie, rien à configurer.**
 
 ![Version](https://img.shields.io/badge/version-1.0-8b5cf6)
 ![Plateforme](https://img.shields.io/badge/Android-8.0%2B-3ddc84)
@@ -15,7 +15,7 @@ Un toucher sur le lien ci-dessus ouvre la page de téléchargement, puis un touc
 
 ## 📸 Captures
 
-| La grille, juste les logos | Bibliothèque de 45 logos | Gravité lunaire au glissement |
+| La grille, juste les logos | Bibliothèque de 44 logos | Gravité lunaire au glissement |
 | --- | --- | --- |
 | ![Grille principale de Mes IA : les logos des IA détectées automatiquement, nom en dessous, un toucher pour ouvrir](docs/screenshots/grille.svg) | ![Écran Ajouter une IA : bibliothèque de logos dessinés, couleurs et image personnalisée](docs/screenshots/bibliotheque-logos.svg) | ![Gravité lunaire : quand on glisse, les logos pivotent en 3D comme accrochés par le haut](docs/screenshots/gravite-lunaire.svg) |
 
@@ -28,7 +28,7 @@ L'application est née d'une idée simple : ne plus chercher ses IA dans le tiro
 | Fonctionnalité | Description |
 | --- | --- |
 | Grille épurée | Logos en 3D, nom en dessous, aucun texte inutile |
-| 45 logos dessinés | 33 IA connues et 12 motifs, chacun avec ses détails et son animation propre |
+| 44 logos dessinés | 32 IA connues et 12 motifs, chacun avec ses détails et son animation propre |
 | Détection automatique | Les applications d'IA installées sur le téléphone sont retrouvées et ajoutées toutes seules, avec le bon logo |
 | Désinstallation détectée | Une IA désinstallée voit sa tuile retirée automatiquement ; réinstallée, elle revient |
 | Ouverture intelligente | L'application installée s'ouvre en priorité, le site sert de secours |
@@ -44,9 +44,9 @@ L'application est née d'une idée simple : ne plus chercher ses IA dans le tiro
 
 ### Logos inclus
 
-Jojo, ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, Mistral, DeepSeek, Meta AI, Qwen, Kimi, Poe, Character.AI, Hugging Face, Cursor, Creadex, PixVerse, Kling AI, CapCut, Midjourney, Runway, Pika, Luma, Hailuo, Leonardo, DALL·E, Stable Diffusion, Suno, ElevenLabs, Canva, OneChat AI, Grokbot, plus 12 motifs : étincelles, robot, cerveau, baguette, vidéo, musique, image, code, voix, globe, éclair et orbite.
+ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, Mistral, DeepSeek, Meta AI, Qwen, Kimi, Poe, Character.AI, Hugging Face, Cursor, Creadex, PixVerse, Kling AI, CapCut, Midjourney, Runway, Pika, Luma, Hailuo, Leonardo, DALL·E, Stable Diffusion, Suno, ElevenLabs, Canva, OneChat AI, Grokbot, plus 12 motifs : étincelles, robot, cerveau, baguette, vidéo, musique, image, code, voix, globe, éclair et orbite.
 
-Chaque logo est dessiné en SVG dans le code, avec ses petits détails animés : les ciseaux de CapCut qui coupent, la baleine de DeepSeek qui souffle des gouttelettes, le M de Mistral en carrés oranges, l'hexagone de ChatGPT qui tourne, les rayons de Claude, l'anneau orbital de Jojo, et bien d'autres.
+Chaque logo est dessiné en SVG dans le code, avec ses petits détails animés : les ciseaux de CapCut qui coupent, la baleine de DeepSeek qui souffle des gouttelettes, le M de Mistral en carrés oranges, l'hexagone de ChatGPT qui tourne, les rayons de Claude, et bien d'autres.
 
 ### Détection automatique, en toute sécurité
 
@@ -56,7 +56,7 @@ La détection ne retient que de vraies IA et chatbots : applications officielles
 
 1. Télécharge l'APK en un toucher : [Mes-IA-v1.0.apk](https://raw.githack.com/momologangame-code/mes-ia/main/telecharger.html) (ou compile-le toi-même, ci-dessous).
 2. Ouvre le fichier sur ton téléphone Android et autorise l'installation si Android le demande.
-3. Lance **Mes IA** : tes applications d'IA installées apparaissent automatiquement.
+3. Lance **Mes IA** : la grille démarre vide et se remplit toute seule avec tes applications d'IA installées, détectées automatiquement.
 
 Configuration : Android 8.0 ou plus récent. Aucun compte requis.
 
@@ -95,7 +95,7 @@ mes-ia/
 ├── AndroidManifest.xml          Déclaration Android (permissions, version)
 ├── assets/
 │   └── index.html               Toute l'interface : grille, logos SVG, animations, sons, détection
-├── src/com/logima/mesia/
+├── src/io/github/momologangame/mesia/
 │   └── MainActivity.java        Pont natif : WebView, ouverture d'applications, scan des applications installées
 ├── res/values/themes.xml        Thème Android
 ├── tools/                       Simulations de test (Node)

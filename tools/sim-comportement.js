@@ -1,7 +1,7 @@
 /* Simulation comportement: premier rendu, bouton retour, renommage.
    Usage : node tools/sim-comportement.js */
 const fs=require('fs'),vm=require('vm');
-const html=fs.readFileSync(process.env.HOME+'/workspace/mes-ia-apk/assets/index.html','utf8');
+const html=fs.readFileSync(__dirname+'/../assets/index.html','utf8');
 const script=html.match(/<script>([\s\S]*)<\/script>/)[1];
 function scenario(store){
   const els={};
@@ -14,6 +14,7 @@ function scenario(store){
 }
 let fails=0; const check=(l,c)=>{console.log((c?'PASS':'FAIL')+' '+l); if(!c)fails++;};
 let {ctx,els}=scenario({});
+check('version publique: grille vide au depart, juste Ajouter', ctx.ais.length===0 && ctx.prompts.length===0 && els.grid.innerHTML.includes('Ajouter'));
 check('1er rendu anime', !els.grid.innerHTML.includes('animation:none'));
 ctx.render();
 check('2e rendu sans replay rise-in', els.grid.innerHTML.includes('animation:none'));
@@ -51,7 +52,7 @@ s6.ctx.openAiForm(null); s6.els.aiName.value='Test'; s6.els.aiUrl.value='pasunli
 check('lien invalide refuse', !JSON.parse(s6.store['mesia.ais']||'[]').some(a=>a.name==='Test') && s6.els.aiError.style.display==='block');
 s6.els.aiUrl.value='exemple.com/page'; s6.ctx.saveAi();
 check('lien valide accepte en https', JSON.parse(s6.store['mesia.ais']).some(a=>a.name==='Test' && a.url==='https://exemple.com/page'));
-// v4.5 : bouton son aria comme Muse
+// v4.5 : bouton son aria comme
 check('bouton son aria-pressed/label', els.btnSound._attrs && els.btnSound._attrs['aria-pressed']==='true' && els.btnSound._attrs['aria-label']==='Couper les sons');
 
 // v4.6 : url/img/pkg stockes dangereux ou non-texte nettoyes, prompt sans corps
@@ -67,11 +68,11 @@ let copied=null; s7.ctx.window.Android={copyText:t=>{copied=t}};
 s7.ctx.copyPrompt(1,null);
 check('v4.6 copie prompt vide, pas undefined', copied==='');
 check('v4.6 particules invisibles avant delai', html.includes('.particle{ position:fixed; z-index:0; border-radius:50%; pointer-events:none; opacity:0;'));
-check('v4.6 flash Muse rayon 32% + transparent 62%', html.includes('border-radius:32%') && html.includes('transparent 62%'));
+check('v4.6 flash rayon 32% + transparent 62%', html.includes('border-radius:32%') && html.includes('transparent 62%'));
 
-// v4.7 : verre depoli Muse, thock exact, fenetre tap 900ms, multi-touch, burst partout
-check('v5.0 dock verre depoli Muse 95% blur8 (v5.9)', html.includes('rgba(22,27,43,.95)') && html.includes('backdrop-filter:blur(8px) saturate(1.25)'));
-check('v5.0 thock Muse 95ms gain .52 delai .006', html.includes('tone(175*P,.095,"triangle",.52,74*P,.006)'));
+// v4.7 : verre depoli, thock exact, fenetre tap 900ms, multi-touch, burst partout
+check('v5.0 dock verre depoli 95% blur8 (v5.9)', html.includes('rgba(22,27,43,.95)') && html.includes('backdrop-filter:blur(8px) saturate(1.25)'));
+check('v5.0 thock 95ms gain .52 delai .006', html.includes('tone(175*P,.095,"triangle",.52,74*P,.006)'));
 check('v4.7 audio suspendu en arriere-plan', html.includes('audioCtx.suspend()'));
 const fakeTile=()=>({classList:{add(){},remove(){}},querySelector:()=>({getBoundingClientRect:()=>({left:0,top:0,width:100,height:100})})});
 let s8=scenario({'mesia.ais':JSON.stringify([{id:9,name:'SansLien',logo:'sparkles',color:'#8b5cf6',url:null,status:'Gratuit',description:'',details:''}])});
@@ -92,14 +93,14 @@ s9.ctx.openAiForm(null); s9.els.aiName.value='Test2'; s9.els.aiUrl.value='https:
 check('v4.7 identifiants retires du lien', JSON.parse(s9.store['mesia.ais']).some(a=>a.name==='Test2' && a.url==='https://exemple.com/page'));
 
 
-// v4.8 : parité Muse + bugs
+// v4.8 : parité + bugs
 check('v4.8 pas de plafond 112px', !html.includes('max-width:112px'));
 check('v4.8 etiquette biblio dans le flux dim', html.includes('.pick .plabel{ max-width:100%') && !html.includes('bottom:9px'));
 check('v4.8 etincelle coloree', html.includes('.glyph-spark{') && html.includes('background:currentColor; clip-path'));
 check('v4.8 icone son SVG, pas emoji', html.includes('<svg width="20"') && !html.includes('🔊'));
-check('v4.8 anneaux Jojo epais gardes', html.includes('border:4.6px solid currentColor'));
+check('v4.8 anneaux orbitaux epais gardes', html.includes('border:4.6px solid currentColor'));
 check('v4.8 OneChat base du 1', html.includes('M18.5 26.5h11'));
-check('v4.8 Grokbot tete Muse 28x25', html.includes('width="28" height="25" rx="8.5"'));
+check('v4.8 Grokbot tete 28x25', html.includes('width="28" height="25" rx="8.5"'));
 let s10=scenario({'mesia.ais':JSON.stringify([{id:9,name:'Suno',logo:'suno',color:'#fbbf24',url:'https://suno.com',status:'Gratuit',description:'',details:''}])});
 s10.ctx.openAiForm(s10.ctx.ais[0]); s10.els.aiName.value='Gemini'; s10.ctx.saveAi();
 const ai10=JSON.parse(s10.store['mesia.ais'])[0];
@@ -137,11 +138,11 @@ check('v4.8 couleur manuelle gardee', s16.ctx.formLogo==='gemini' && s16.ctx.for
 s16.els.aiName.value='Ab'; s16.ctx.onAiNameInput();
 check('v4.8 couleur manuelle gardee nom court', s16.ctx.formColor==='#22d3ee');
 
-// v4.9 : parite Muse + bugs
-check('v4.9 particules exactes Muse', html.includes('[-90,58,1]') && html.includes('[-112,76,1]') && html.includes('cubic-bezier(.16,.75,.3,1)'));
+// v4.9 : parite + bugs
+check('v4.9 particules exactes', html.includes('[-90,58,1]') && html.includes('[-112,76,1]') && html.includes('cubic-bezier(.16,.75,.3,1)'));
 check('v4.9 tailles glyphes 70/72/74', html.includes('anim-huggingface') && html.includes('width:72%') && html.includes('anim-globe{ width:74%'));
-check('v4.9 centre Jojo 72%', html.includes('.orb-center svg{ width:72%'));
-check('v4.9 badge -8 Muse', html.includes('top:-8px; left:-8px'));
+check('v4.9 centre orbital 72%', html.includes('.orb-center svg{ width:72%'));
+check('v4.9 badge -8', html.includes('top:-8px; left:-8px'));
 check('v4.9 master son 0.92', html.includes('masterGain.gain.value=0.92'));
 check('v4.9 normalize accents', html.includes('normalize("NFD")'));
 check('v4.9 overlay appui fond seulement', html.includes('downOnOv'));
@@ -154,10 +155,10 @@ let s18=scenario({});
 s18.ctx.openAiForm(null); s18.els.aiName.value='Meta'; s18.ctx.onAiNameInput();
 check('v4.9 taper Meta propose logo Meta AI', s18.ctx.formLogo==='meta');
 
-// v5.0 : sons Muse + fermeture + bibliotheque + rollbacks
-check('v5.0 thock Muse 175->74 gain .52 delai .006', html.includes('tone(175*P,.095,"triangle",.52,74*P,.006)'));
-check('v5.0 compresseur Muse knee/attack/release', html.includes('masterComp.knee.value=18') && html.includes('masterComp.attack.value=0.002') && html.includes('masterComp.release.value=0.12'));
-check('v5.2 tick Muse bruit 2900/2100 + 320->170', html.includes('noise(.016,.2,"highpass",2900,.7)') && html.includes('noise(.03,.1,"bandpass",2100,3,.003)') && html.includes('tone(320,.05,"triangle",.07,170,.004)'));
+// v5.0 : sons + fermeture + bibliotheque + rollbacks
+check('v5.0 thock 175->74 gain .52 delai .006', html.includes('tone(175*P,.095,"triangle",.52,74*P,.006)'));
+check('v5.0 compresseur knee/attack/release', html.includes('masterComp.knee.value=18') && html.includes('masterComp.attack.value=0.002') && html.includes('masterComp.release.value=0.12'));
+check('v5.2 tick bruit 2900/2100 + 320->170', html.includes('noise(.016,.2,"highpass",2900,.7)') && html.includes('noise(.03,.1,"bandpass",2100,3,.003)') && html.includes('tone(320,.05,"triangle",.07,170,.004)'));
 check('v5.0 close 760->380', html.includes('tone(760,.10,"sine",.10,380)'));
 check('v5.2 erreur double triangle', html.includes('tone(220,.16,"triangle",.09,165,.13)'));
 check('v5.0 badge pop .45s', html.includes('animation:pop-in .45s'));
@@ -175,13 +176,13 @@ check('v5.0 copie prompt verifiee', html.includes('copied = window.Android.copyT
 check('v5.0 scan rollback stockage plein', html.includes('beforeScan') && html.includes('ais = JSON.parse(beforeScan)'));
 
 
-// v5.1 : alignements Muse + bugs audit
+// v5.1 : alignements + bugs audit
 check('v5.1 Ajouter sans floor/spark', !html.includes('--c45:rgba(139,92,246,.42)'));
 check('v5.1 Creadex C stroke5', html.includes('A14.5 14.5 0 1 0 33.3 35.1" fill="none" stroke-width="5"'));
 check('v5.2 CapCut pivot 26 dash 3/3.6', html.includes('transform-origin:26px 24px') && html.includes('stroke-dasharray="3 3.6"'));
-check('v5.1 toast Muse 96px padding10/16', html.includes('bottom:calc(96px') && html.includes('padding:10px 16px'));
+check('v5.1 toast 96px padding10/16', html.includes('bottom:calc(96px') && html.includes('padding:10px 16px'));
 check('v5.1 sheet scroll bloque + Echap', html.includes('body.sheet-open{ overflow:hidden; }') && html.includes('e.key==="Escape"'));
-check('v5.2 sons pop/close/delete Muse', html.includes('tone(480,.11,"sine",.13,920)') && html.includes('noise(.03,.12,"bandpass",2400,2)') && html.includes('tone(760,.10,"sine",.10,380)') && html.includes('tone(320,.22,"triangle",.14,110)') && html.includes('noise(.06,.18,"lowpass",700,1)'));
+check('v5.2 sons pop/close/delete', html.includes('tone(480,.11,"sine",.13,920)') && html.includes('noise(.03,.12,"bandpass",2400,2)') && html.includes('tone(760,.10,"sine",.10,380)') && html.includes('tone(320,.22,"triangle",.14,110)') && html.includes('noise(.06,.18,"lowpass",700,1)'));
 check('v5.1 apercu tilt -1.2s', html.includes('animation-delay:-1.2s'));
 let s21=scenario({'mesia.ais':JSON.stringify([{id:9,name:'Gemini',logo:'',color:'#60a5fa',url:'https://gemini.google.com',status:'Gratuit',description:'',details:''}])});
 s21.ctx.openAiForm(s21.ctx.ais[0]);
@@ -193,13 +194,13 @@ s22.els.aiUrl.value='exemple.com:8080/page'; s22.ctx.saveAi();
 check('v5.1 port valide accepte', JSON.parse(s22.store['mesia.ais']).some(a=>a.name==='Test' && a.url==='https://exemple.com:8080/page'));
 // v5.2 : sons exacts + affectations + alignements
 check('v5.2 chaine maitre gain->compresseur', html.includes('masterGain.connect(masterComp); masterComp.connect(audioCtx.destination)'));
-check('v5.2 attaque tone/noise Muse', html.includes('linearRampToValueAtTime(gain||.12,st+.004)') && html.includes('linearRampToValueAtTime(gain,st+.0015)'));
+check('v5.2 attaque tone/noise', html.includes('linearRampToValueAtTime(gain||.12,st+.004)') && html.includes('linearRampToValueAtTime(gain,st+.0015)'));
 check('v5.2 keyclick couches exactes', html.includes('noise(.02,.5,"highpass",2600*P,.7)') && html.includes('noise(.07,.34,"bandpass",430*P,1.6,.006)') && html.includes('var up=.115+Math.random()*0.02'));
 check('v5.2 copy/save exacts', html.includes('tone(880,.12,"sine",.11,null,0)') && html.includes('tone(1175,.18,"sine",.1,null,.14)'));
 check('v5.2 badge tick + feuille silencieuse', html.includes('sfx("pick"); openOv("ovConfirm",true)'));
 check('v5.2 formulaire prompt pop, save/delete sons', html.includes("sfx(\\'open\\');promptFormId=0") && html.includes('promptFormId=null; sfx("save")') && html.includes('else sfx("delete")'));
 check('v5.2 dock/sheet 60% rebound label 45%', html.includes('60%{transform:translate(-50%,-8px) scale(1.04)') && html.includes('60%{transform:translateY(-8px) scale(1.012)') && html.includes('45%{transform:translateY(-2.5px) scale(1.06)'));
-check('v5.2 rim/spark/lettre Muse', html.includes('inset 0 -10px 18px -14px rgba(0,0,0,.55)') && html.includes('drop-shadow(0 6px 8px color-mix') && html.includes('text-shadow:0 12px 18px currentColor'));
+check('v5.2 rim/spark/lettre', html.includes('inset 0 -10px 18px -14px rgba(0,0,0,.55)') && html.includes('drop-shadow(0 6px 8px color-mix') && html.includes('text-shadow:0 12px 18px currentColor'));
 check('v5.2 gemini wobble-soft 6s', html.includes('.anim-gemini,.anim-copilot,.anim-meta,.anim-stability,.anim-sparkles{ animation:gemini-wobble 6s ease-in-out infinite alternate; }'));
 check('v5.2 floor/spark delai tilt', html.includes("glyph-floor\" style=\"--c45:'+hexA(ai.color,.42)+';animation-delay:-'"));
 let s23=scenario({}); s23.ctx.openAiForm(null);
@@ -210,12 +211,12 @@ check('v5.2 Grok exact logo grok pas grokbot', s23.ctx.formLogo==='grok');
 s23.els.aiName.value='Suno AI Music'; s23.ctx.onAiNameInput();
 check('v5.2 Suno AI Music reconnu suno', s23.ctx.formLogo==='suno');
 // v5.3 : click residuel apres pointercancel (scroll) ne lance rien
-let sc=scenario({});
+let sc=scenario({'mesia.ais':JSON.stringify([{id:1,name:'ChatGPT',logo:'chatgpt',color:'#34d399',url:'https://chatgpt.com'},{id:2,name:'Gemini',logo:'gemini',color:'#60a5fa',url:'https://gemini.google.com'}])});
 sc.ctx.pressAi({clientX:10,clientY:10,pointerId:1,target:{closest:()=>null}},sc.ctx.ais[1].id,{classList:{add(){},remove(){}},querySelector:()=>({getBoundingClientRect:()=>({left:0,top:0,width:80,height:80})})},1);
 sc.ctx.cancelPress({pointerId:1});
 sc.ctx.tapAi(sc.ctx.ais[1].id,{classList:{add(){},remove(){}}},1);
 check('v5.3 pointercancel puis click = aucun lancement', sc.ctx.launching===false);
-// v5.3 : pivot gravité lunaire des logos au slide (valeurs exactes Muse)
+// v5.3 : pivot gravité lunaire des logos au slide (valeurs exactes)
 let sm=scenario({});
 const gridHtml=sm.els.grid.innerHTML;
 check('v5.3 moonswing sur chaque logo + Ajouter', (gridHtml.match(/moonswing/g)||[]).length===sm.ctx.ais.length+1);
@@ -223,8 +224,8 @@ check('v5.3 nom hors moonswing', gridHtml.indexOf('class="name"')>gridHtml.index
 sm.ctx.editing=true; sm.ctx.render();
 check('v5.3 badge supprimer hors moonswing', sm.els.grid.innerHTML.indexOf('class="badge"')<sm.els.grid.innerHTML.indexOf('moonswing'));
 check('v5.3 CSS origine haut + will-change + gel geste', html.includes('.moonswing{ display:block; width:100%; height:100%; transform-origin:50% 0; transform:rotateX(0deg); transform-style:preserve-3d; will-change:transform; }') && html.includes('.grid.gesturing .glyph-spark, .grid.gesturing .glyph-floor'));
-check('v5.6 constantes lune amplitude Muse exacte', Math.abs(sm.ctx.MOON.omega-15/Math.sqrt(6))<1e-12 && sm.ctx.MOON.zeta===.28 && sm.ctx.MOON.maxAngle===27 && sm.ctx.MOON.velTau===.04 && sm.ctx.MOON.velDecayTau===.18 && sm.ctx.MOON.feedforward===2.5);
-check('v5.3 cible zone morte 25 + formule Muse', sm.ctx.moonTargetFor(25)===0 && sm.ctx.moonTargetFor(-20)===0
+check('v5.6 constantes lune amplitude exacte', Math.abs(sm.ctx.MOON.omega-15/Math.sqrt(6))<1e-12 && sm.ctx.MOON.zeta===.28 && sm.ctx.MOON.maxAngle===27 && sm.ctx.MOON.velTau===.04 && sm.ctx.MOON.velDecayTau===.18 && sm.ctx.MOON.feedforward===2.5);
+check('v5.3 cible zone morte 25 + formule', sm.ctx.moonTargetFor(25)===0 && sm.ctx.moonTargetFor(-20)===0
   && Math.abs(sm.ctx.moonTargetFor(300)-13.6)<0.4 && Math.abs(sm.ctx.moonTargetFor(1200)-24.2)<0.4
   && sm.ctx.moonTargetFor(-1200)<-23 && sm.ctx.moonTargetFor(4500)<27 && sm.ctx.moonTargetFor(4500)>26);
 function moonRun(ctx,hz,vel,slideSec,totalSec){
@@ -246,10 +247,10 @@ function moonRun(ctx,hz,vel,slideSec,totalSec){
   return {max,min,early,signs,settle,angle:m.angle,display:ctx.moonDisplay(),scrollVel:m.scrollVel};
 }
 let rSlow=moonRun(sm.ctx,60,300,0.8,4);
-check('v5.6 slide lent pic ~19deg Muse', rSlow.max>15 && rSlow.max<23);
+check('v5.6 slide lent pic ~19deg', rSlow.max>15 && rSlow.max<23);
 let r60=moonRun(sm.ctx,60,1800,0.5,4);
 check('v5.3 reactif des premieres images (>2deg a 120ms)', r60.early>2);
-check('v5.6 slide franc pic ~32deg Muse', r60.max>28 && r60.max<34.3);
+check('v5.6 slide franc pic ~32deg', r60.max>28 && r60.max<34.3);
 check('v5.3 balancement oscille des deux cotes', r60.min<-2 && r60.signs>=1);
 check('v5.3 stabilisation ~2s puis repos exact', r60.settle>0.8 && r60.settle<3.2 && r60.angle===0 && r60.display===0 && r60.scrollVel===0);
 let rDown=moonRun(sm.ctx,60,-1800,0.5,4);
@@ -271,7 +272,7 @@ sm.ctx.moon.nodes=[];
 sm.ctx.moon.reduced=true; sm.ctx.moonStart();
 check('v5.3 reduced-motion sans pivot', sm.ctx.moon.raf===0);
 sm.ctx.moon.reduced=false;
-// fuzz gestes : jamais NaN, jamais hors bornes Muse
+// fuzz gestes : jamais NaN, jamais hors bornes
 let seed=1234567; const rnd=()=>{ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; };
 let fuzzOk=true;
 for(let g=0;g<300&&fuzzOk;g++){
@@ -290,8 +291,8 @@ for(let g=0;g<300&&fuzzOk;g++){
     if(!isFinite(d)||!isFinite(m.angle)||!isFinite(m.angVel)||Math.abs(m.angle)>70.001||Math.abs(d)>34.301||Math.abs(m.angVel)>900.001) fuzzOk=false;
   }
 }
-check('v5.3 fuzz 300 gestes bornes Muse et finis', fuzzOk);
-// v5.3 : vrais listeners geste (touch comme Muse, relais 2e doigt, dock, feuille, molette, scroll)
+check('v5.3 fuzz 300 gestes bornes et finis', fuzzOk);
+// v5.3 : vrais listeners geste (touch comme, relais 2e doigt, dock, feuille, molette, scroll)
 (function(){
   const listeners={}, els2={};
   const el2=id=>els2[id]||(els2[id]={id,innerHTML:'',textContent:'',value:'',style:{},classList:{_s:new Set(),add(c){this._s.add(c)},remove(c){this._s.delete(c)},toggle(c,f){f?this._s.add(c):this._s.delete(c)},contains(c){return this._s.has(c)}},setAttribute(){},addEventListener(){}});
@@ -316,7 +317,7 @@ check('v5.3 fuzz 300 gestes bornes Muse et finis', fuzzOk);
   fire('touchcancel',tev(2,260));
   check('v5.3 touchcancel libere le doigt', ctx2.moon.touchId===null);
   fire('touchstart',tev(1,500,{closest:s=>s.includes('.dock')?{}:null}));
-  check('v5.3 geste depuis dock suivi comme Muse', ctx2.moon.touchId==='t1');
+  check('v5.3 geste depuis dock suivi comme', ctx2.moon.touchId==='t1');
   fire('touchend',tev(1,500));
   bodyCls.add('sheet-open');
   fire('touchstart',tev(1,500));
@@ -324,7 +325,7 @@ check('v5.3 fuzz 300 gestes bornes Muse et finis', fuzzOk);
   bodyCls.remove('sheet-open');
   // pointer : souris ignoree, stylet suivi
   fire('pointerdown',{pointerId:9,pointerType:'mouse',button:0,clientY:500,target:{closest:()=>null}});
-  check('v5.3 souris ignoree comme Muse', ctx2.moon.touchId===null);
+  check('v5.3 souris ignoree comme', ctx2.moon.touchId===null);
   fire('pointerdown',{pointerId:9,pointerType:'pen',button:0,clientY:500,target:{closest:()=>null}});
   check('v5.3 stylet suivi', ctx2.moon.touchId===9);
   fire('pointerup',{pointerId:9,pointerType:'pen',clientY:500});
@@ -348,9 +349,9 @@ check('v5.3 fuzz 300 gestes bornes Muse et finis', fuzzOk);
   check('v5.3 momentum scroll pilote le pivot', ctx2.moon.scrollVel>500);
 })();
 
-// v5.7 : parite Muse (inspection 24/12) + bugs trouves en boucle
-check('v5.7 16 particules comme Muse', html.includes('for(var i=0;i<16;i++)'));
-check('v5.7 fond feuille noir 75% comme Muse', html.includes('background:rgba(0,0,0,.75)'));
+// v5.7 : parite (inspection 24/12) + bugs trouves en boucle
+check('v5.7 16 particules comme', html.includes('for(var i=0;i<16;i++)'));
+check('v5.7 fond feuille noir 75% comme', html.includes('background:rgba(0,0,0,.75)'));
 check('v5.7 image perso 512 + EXIF', html.includes('var size=512') && html.includes('imageOrientation:"from-image"'));
 check('v5.7 etincelle toujours retiree', html.indexOf('setTimeout(function(){ node.remove(); },760); })(sp);') < html.indexOf('if(sp.animate)'));
 let s57=scenario({});
@@ -374,8 +375,8 @@ check('v5.7 port 0 refuse', !s57.ctx.ais.some(a=>a.name==='PortZero'));
   check('v5.7 repos exact apres molette expiree', m.angle===0 && m.scrollVel===0 && m.wheelAccum===0);
 })();
 
-// v5.9 : parite Muse (dock 95%, + rotatif) + hote strict + faux doublon emoji
-check('v5.9 dock fond 95% comme Muse', html.includes('background:rgba(22,27,43,.95); backdrop-filter:blur(8px)'));
+// v5.9 : parite (dock 95%, + rotatif) + hote strict + faux doublon emoji
+check('v5.9 dock fond 95% comme', html.includes('background:rgba(22,27,43,.95); backdrop-filter:blur(8px)'));
 check('v5.9 tuile Ajouter + tourne 90deg a l appui', html.includes('.add:active .glyph3d{ color:#fff; animation:none; transform:translateZ(30px) scale(1.05) rotate(90deg); }'));
 let s59=scenario({});
 s59.ctx.openAiForm(null); s59.els.aiName.value='HoteTest'; s59.els.aiUrl.value='google..com/page'; s59.ctx.saveAi();
@@ -390,13 +391,13 @@ check('v5.9 deux noms emoji differents pas faux doublon', s59.ctx.ais.some(a=>a.
 
 console.log(fails?fails+' ECHEC(S)':'TOUT PASSE'); process.exit(fails?1:0);
 
-// v5.9 logos Muse
-check('v5.9 ChatGPT barres hexagone Muse', html.includes('M16.5 11 24 6.8 31.5 11v8.5') && html.includes('g-spin30'));
-check('v5.9 Claude rayons pleins Muse', html.includes('M24 24 21.6 8.6Q24 5.6 26.4 8.6Z'));
-check('v5.9 Copilot ruban huit Muse', html.includes('M24 24c-7-7-7-16 0-18'));
-check('v5.9 PixVerse play pixels Muse', html.includes('x="14.4" y="4.9" width="6.2"'));
-check('v5.9 DeepSeek baleine Muse + gouttelettes', html.includes('M6 30c2-10 10-17 20-17') && html.includes('class="spout"'));
-check('v5.9 Mistral carres oranges grille Muse', html.includes('x="5.6" y="9.0"') && html.includes('#f97316'));
-check('v5.9 CapCut Muse + 3 traits', html.includes('cx="13" cy="13" r="5.2"') && html.includes('class="cutlines"'));
-check('v5.9 tailles glyphes Muse 70/72/74', html.includes('anim-suno,.glyph3d svg.anim-stability{ width:72%') && html.includes('anim-globe{ width:74%'));
-check('v5.9 Luma orbital centre 56', html.includes('luma:56') && html.includes('ORBITAL = {jojo:1, orbit:1, luma:1}'));
+// v5.9 logos
+check('v5.9 ChatGPT barres hexagone', html.includes('M16.5 11 24 6.8 31.5 11v8.5') && html.includes('g-spin30'));
+check('v5.9 Claude rayons pleins', html.includes('M24 24 21.6 8.6Q24 5.6 26.4 8.6Z'));
+check('v5.9 Copilot ruban huit', html.includes('M24 24c-7-7-7-16 0-18'));
+check('v5.9 PixVerse play pixels', html.includes('x="14.4" y="4.9" width="6.2"'));
+check('v5.9 DeepSeek baleine + gouttelettes', html.includes('M6 30c2-10 10-17 20-17') && html.includes('class="spout"'));
+check('v5.9 Mistral carres oranges grille', html.includes('x="5.6" y="9.0"') && html.includes('#f97316'));
+check('v5.9 CapCut + 3 traits', html.includes('cx="13" cy="13" r="5.2"') && html.includes('class="cutlines"'));
+check('v5.9 tailles glyphes 70/72/74', html.includes('anim-suno,.glyph3d svg.anim-stability{ width:72%') && html.includes('anim-globe{ width:74%'));
+check('v5.9 Luma orbital centre 56', html.includes('luma:56') && html.includes('ORBITAL = {orbit:1, luma:1}'));

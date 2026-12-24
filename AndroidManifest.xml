@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.logima.mesia"
+    package="io.github.momologangame.mesia"
     android:versionCode="51"
     android:versionName="1.0">
 
@@ -12,7 +12,6 @@
     <uses-permission android:name="android.permission.VIBRATE" />
 
     <queries>
-        <package android:name="com.facebook.aura" />
         <package android:name="com.openai.chatgpt" />
         <package android:name="com.anthropic.claude" />
         <package android:name="com.lemon.lvoverseas" />

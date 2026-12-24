@@ -17,7 +17,7 @@ VERSION_NAME=$(grep -o 'android:versionName="[^"]*"' "$APP/AndroidManifest.xml" 
 rm -rf "$BUILD" && mkdir -p "$BUILD/classes" "$BUILD/dex" "$BUILD/compiled"
 "$BT/aapt2" compile --dir "$APP/res" -o "$BUILD/compiled/res.zip"
 "$BT/aapt2" link -o "$BUILD/mes-ia-unsigned.apk" -I "$AJAR" --manifest "$APP/AndroidManifest.xml" -A "$APP/assets" "$BUILD/compiled/res.zip" --min-sdk-version 26 --target-sdk-version 34 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME"
-javac -encoding UTF-8 -source 17 -target 17 -cp "$AJAR" -d "$BUILD/classes" "$APP/src/com/logima/mesia/MainActivity.java"
+javac -encoding UTF-8 -source 17 -target 17 -cp "$AJAR" -d "$BUILD/classes" "$APP/src/io/github/momologangame/mesia/MainActivity.java"
 "$BT/d8" --lib "$AJAR" --output "$BUILD/dex" $(find "$BUILD/classes" -name '*.class')
 cd "$BUILD/dex" && zip -q "$BUILD/mes-ia-unsigned.apk" classes.dex
 "$BT/zipalign" -f -p 4 "$BUILD/mes-ia-unsigned.apk" "$BUILD/mes-ia-aligned.apk"
