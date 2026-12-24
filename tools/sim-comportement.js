@@ -71,7 +71,7 @@ check('v4.6 particules invisibles avant delai', html.includes('.particle{ positi
 check('v4.6 flash rayon 32% + transparent 62%', html.includes('border-radius:32%') && html.includes('transparent 62%'));
 
 // v4.7 : verre depoli, thock exact, fenetre tap 900ms, multi-touch, burst partout
-check('v5.0 dock verre depoli 95% blur8 (v5.9)', html.includes('rgba(22,27,43,.95)') && html.includes('backdrop-filter:blur(8px) saturate(1.25)'));
+check('v1.1 dock opaque sans backdrop-filter (120 FPS)', html.includes('background:#161b2b') && !html.includes('backdrop-filter'));
 check('v5.0 thock 95ms gain .52 delai .006', html.includes('tone(175*P,.095,"triangle",.52,74*P,.006)'));
 check('v4.7 audio suspendu en arriere-plan', html.includes('audioCtx.suspend()'));
 const fakeTile=()=>({classList:{add(){},remove(){}},querySelector:()=>({getBoundingClientRect:()=>({left:0,top:0,width:100,height:100})})});
@@ -200,7 +200,7 @@ check('v5.2 copy/save exacts', html.includes('tone(880,.12,"sine",.11,null,0)') 
 check('v5.2 badge tick + feuille silencieuse', html.includes('sfx("pick"); openOv("ovConfirm",true)'));
 check('v5.2 formulaire prompt pop, save/delete sons', html.includes("sfx(\\'open\\');promptFormId=0") && html.includes('promptFormId=null; sfx("save")') && html.includes('else sfx("delete")'));
 check('v5.2 dock/sheet 60% rebound label 45%', html.includes('60%{transform:translate(-50%,-8px) scale(1.04)') && html.includes('60%{transform:translateY(-8px) scale(1.012)') && html.includes('45%{transform:translateY(-2.5px) scale(1.06)'));
-check('v5.2 rim/spark/lettre', html.includes('inset 0 -10px 18px -14px rgba(0,0,0,.55)') && html.includes('drop-shadow(0 6px 8px color-mix') && html.includes('text-shadow:0 12px 18px currentColor'));
+check('v1.1 rim/spark/lettre allegees (120 FPS)', html.includes('inset 0 -10px 18px -14px rgba(0,0,0,.55)') && !html.includes('color-mix') && html.includes('text-shadow:0 6px 10px currentColor'));
 check('v5.2 gemini wobble-soft 6s', html.includes('.anim-gemini,.anim-copilot,.anim-meta,.anim-stability,.anim-sparkles{ animation:gemini-wobble 6s ease-in-out infinite alternate; }'));
 check('v5.2 floor/spark delai tilt', html.includes("glyph-floor\" style=\"--c45:'+hexA(ai.color,.42)+';animation-delay:-'"));
 let s23=scenario({}); s23.ctx.openAiForm(null);
@@ -223,7 +223,7 @@ check('v5.3 moonswing sur chaque logo + Ajouter', (gridHtml.match(/moonswing/g)|
 check('v5.3 nom hors moonswing', gridHtml.indexOf('class="name"')>gridHtml.indexOf('moonswing'));
 sm.ctx.editing=true; sm.ctx.render();
 check('v5.3 badge supprimer hors moonswing', sm.els.grid.innerHTML.indexOf('class="badge"')<sm.els.grid.innerHTML.indexOf('moonswing'));
-check('v5.3 CSS origine haut + will-change + gel geste', html.includes('.moonswing{ display:block; width:100%; height:100%; transform-origin:50% 0; transform:rotateX(0deg); transform-style:preserve-3d; will-change:transform; }') && html.includes('.grid.gesturing .glyph-spark, .grid.gesturing .glyph-floor'));
+check('v5.3 CSS origine haut + will-change + gel geste', html.includes('body.moon-gesturing .moonswing{ will-change:transform; }') && html.includes('.grid.gesturing .glyph-spark, .grid.gesturing .glyph-floor'));
 check('v5.6 constantes lune amplitude exacte', Math.abs(sm.ctx.MOON.omega-15/Math.sqrt(6))<1e-12 && sm.ctx.MOON.zeta===.28 && sm.ctx.MOON.maxAngle===27 && sm.ctx.MOON.velTau===.04 && sm.ctx.MOON.velDecayTau===.18 && sm.ctx.MOON.feedforward===2.5);
 check('v5.3 cible zone morte 25 + formule', sm.ctx.moonTargetFor(25)===0 && sm.ctx.moonTargetFor(-20)===0
   && Math.abs(sm.ctx.moonTargetFor(300)-13.6)<0.4 && Math.abs(sm.ctx.moonTargetFor(1200)-24.2)<0.4
@@ -350,8 +350,8 @@ check('v5.3 fuzz 300 gestes bornes et finis', fuzzOk);
 })();
 
 // v5.7 : parite (inspection 24/12) + bugs trouves en boucle
-check('v5.7 16 particules comme', html.includes('for(var i=0;i<16;i++)'));
-check('v5.7 fond feuille noir 75% comme', html.includes('background:rgba(0,0,0,.75)'));
+check('v1.1 10 particules legeres (120 FPS)', html.includes('for(var i=0;i<10;i++)'));
+check('v1.1 fond feuille noir 78% sans flou (120 FPS)', html.includes('background:rgba(0,0,0,.78)'));
 check('v5.7 image perso 512 + EXIF', html.includes('var size=512') && html.includes('imageOrientation:"from-image"'));
 check('v5.7 etincelle toujours retiree', html.indexOf('setTimeout(function(){ node.remove(); },760); })(sp);') < html.indexOf('if(sp.animate)'));
 let s57=scenario({});
@@ -376,7 +376,7 @@ check('v5.7 port 0 refuse', !s57.ctx.ais.some(a=>a.name==='PortZero'));
 })();
 
 // v5.9 : parite (dock 95%, + rotatif) + hote strict + faux doublon emoji
-check('v5.9 dock fond 95% comme', html.includes('background:rgba(22,27,43,.95); backdrop-filter:blur(8px)'));
+check('v1.1 aucun blur temps reel (120 FPS)', !html.includes('blur('));
 check('v5.9 tuile Ajouter + tourne 90deg a l appui', html.includes('.add:active .glyph3d{ color:#fff; animation:none; transform:translateZ(30px) scale(1.05) rotate(90deg); }'));
 let s59=scenario({});
 s59.ctx.openAiForm(null); s59.els.aiName.value='HoteTest'; s59.els.aiUrl.value='google..com/page'; s59.ctx.saveAi();

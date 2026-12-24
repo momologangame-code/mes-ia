@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Télécharger Mes IA v1.0</title>
+<title>Télécharger Mes IA Public v1.1</title>
 <style>
   body { font-family: system-ui, sans-serif; background: #0b0e17; color: #f2f4ff;
          display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -19,20 +19,20 @@
 </style>
 </head>
 <body>
-  <h1>Mes IA v1.0</h1>
+  <h1>Mes IA Public v1.1</h1>
   <p>Toutes tes IA au même endroit, juste les logos, un toucher pour ouvrir.<br>La grille démarre vide : tes IA installées sont détectées automatiquement.</p>
   <button id="btn" type="button">📱 Télécharger l'APK</button>
   <p id="etat">Préparation du téléchargement…</p>
   <ol>
-    <li>Touche le bouton, le fichier <b>Mes-IA-v1.0.apk</b> se télécharge.</li>
+    <li>Touche le bouton, le fichier <b>Mes-IA-v1.1.apk</b> se télécharge.</li>
     <li>Ouvre le fichier téléchargé sur ton téléphone Android.</li>
-    <li>Autorise l'installation si Android le demande, puis lance <b>Mes IA</b>.</li>
+    <li>Autorise l'installation si Android le demande, puis lance <b>Mes IA Public</b>.</li>
   </ol>
   <p>Android 8.0 ou plus récent, aucun compte requis.<br>
      Code source : <a style="color:#8b5cf6" href="https://github.com/momologangame-code/mes-ia">github.com/momologangame-code/mes-ia</a></p>
 <script>
 (function () {
-  var SOURCE = 'https://raw.githubusercontent.com/momologangame-code/mes-ia/main/releases/Mes-IA-v1.0.apk.b64';
+  var SOURCE = 'https://raw.githubusercontent.com/momologangame-code/mes-ia/main/releases/Mes-IA-v1.1.apk.b64';
   var etat = document.getElementById('etat');
   var btn = document.getElementById('btn');
   var blobUrl = null;
@@ -59,11 +59,11 @@
     var lancer = function (url) {
       var a = document.createElement('a');
       a.href = url;
-      a.download = 'Mes-IA-v1.0.apk';
+      a.download = 'Mes-IA-v1.1.apk';
       document.body.appendChild(a);
       a.click();
       a.remove();
-      etat.textContent = 'Téléchargement lancé, ouvre ensuite le fichier Mes-IA-v1.0.apk.';
+      etat.textContent = 'Téléchargement lancé, ouvre ensuite le fichier Mes-IA-v1.1.apk.';
     };
     if (blobUrl) { lancer(blobUrl); return; }
     preparer().then(lancer).catch(function () {

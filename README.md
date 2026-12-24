@@ -2,14 +2,14 @@
 
 > **Mes IA réunit toutes tes IA au même endroit : juste les logos, un tap ouvre l'application. C'est automatique : au départ la grille est vide, puis les IA installées sur ton téléphone sont détectées et ajoutées toutes seules, et retirées toutes seules si tu les désinstalles. Aucune IA n'est pré-remplie, rien à configurer.**
 
-![Version](https://img.shields.io/badge/version-1.0-8b5cf6)
+![Version](https://img.shields.io/badge/version-1.1-22c3ee)
 ![Plateforme](https://img.shields.io/badge/Android-8.0%2B-3ddc84)
 ![Licence](https://img.shields.io/badge/licence-MIT-blue)
 ![Open source](https://img.shields.io/badge/open%20source-oui-22c55e)
 
 ## ⬇️ Télécharger l'application
 
-### [📱 Télécharger Mes-IA-v1.0.apk](https://raw.githack.com/momologangame-code/mes-ia/main/telecharger.html)
+### [📱 Télécharger Mes-IA-v1.1.apk](https://raw.githack.com/momologangame-code/mes-ia/main/telecharger.html)
 
 Un toucher sur le lien ci-dessus ouvre la page de téléchargement, puis un toucher sur le gros bouton télécharge l'APK signé. Ouvre ensuite le fichier sur ton téléphone Android et autorise l'installation si Android le demande. Android 8.0 ou plus récent, aucun compte requis.
 
@@ -34,6 +34,7 @@ L'application est née d'une idée simple : ne plus chercher ses IA dans le tiro
 | Ouverture intelligente | L'application installée s'ouvre en priorité, le site sert de secours |
 | Gravité lunaire | Quand on glisse vers le haut ou le bas, les logos pivotent en 3D comme accrochés par le haut, au ralenti comme sur la Lune |
 | Motion design | Tuiles en relief, flash et explosion de particules au toucher, animations internes de chaque logo |
+| Fluidité 120 Hz | Demande le mode d'affichage le plus rapide de l'écran (120 Hz), animations GPU uniquement, aucun flou temps réel : bien fluide sur les écrans 120 Hz |
 | Son mécanique | Un vrai « thock » de clavier mécanique synthétisé au toucher, désactivable |
 | Retour haptique | Petite vibration discrète au toucher, liée au bouton son |
 | Recherche rapide | Apparaît automatiquement quand la grille dépasse 12 IA |
@@ -54,9 +55,9 @@ La détection ne retient que de vraies IA et chatbots : applications officielles
 
 ## Installation
 
-1. Télécharge l'APK en un toucher : [Mes-IA-v1.0.apk](https://raw.githack.com/momologangame-code/mes-ia/main/telecharger.html) (ou compile-le toi-même, ci-dessous).
+1. Télécharge l'APK en un toucher : [Mes-IA-v1.1.apk](https://raw.githack.com/momologangame-code/mes-ia/main/telecharger.html) (ou compile-le toi-même, ci-dessous).
 2. Ouvre le fichier sur ton téléphone Android et autorise l'installation si Android le demande.
-3. Lance **Mes IA** : la grille démarre vide et se remplit toute seule avec tes applications d'IA installées, détectées automatiquement.
+3. Lance **Mes IA Public** (étoile cyan) : la grille démarre vide et se remplit toute seule avec tes applications d'IA installées, détectées automatiquement.
 
 Configuration : Android 8.0 ou plus récent. Aucun compte requis.
 
@@ -76,7 +77,7 @@ export KEY_PASSWORD='ton-mot-de-passe'
 ./build-apk.sh
 ```
 
-Le script produit `Mes-IA-v1.0.apk` à la racine du projet. La clé de signature n'est **jamais** incluse dans ce dépôt : crée ton propre keystore pour signer tes builds.
+Le script produit `Mes-IA-v1.1.apk` à la racine du projet. La clé de signature n'est **jamais** incluse dans ce dépôt : crée ton propre keystore pour signer tes builds.
 
 ## Tests
 

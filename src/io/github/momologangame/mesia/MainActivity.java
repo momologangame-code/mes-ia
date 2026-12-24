@@ -19,7 +19,9 @@ import java.util.Set;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.Display;
 import android.view.View;
+import android.view.WindowManager;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
@@ -42,11 +44,13 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         Window window = getWindow();
+        request120Hz(window);
         window.setStatusBarColor(Color.parseColor("#0b0e17"));
         window.setNavigationBarColor(Color.parseColor("#0b0e17"));
         window.getDecorView().setSystemUiVisibility(0);
 
         webView = new WebView(this);
+        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         webView.setBackgroundColor(Color.parseColor("#0b0e17"));
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         webView.setVerticalScrollBarEnabled(false);
@@ -64,6 +68,9 @@ public class MainActivity extends Activity {
         settings.setUseWideViewPort(true);
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
+        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        settings.setTextZoom(100);
+        settings.setLayoutAlgorithm(WebSettings.LayoutAlgorithm.NORMAL);
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -132,7 +139,7 @@ public class MainActivity extends Activity {
         // Scan asynchrone : le fil JS de la page ne bloque jamais pendant le scan.
         @JavascriptInterface
         public void scanAppsAsync() {
-            new Thread(new Runnable() {
+            Thread t = new Thread(new Runnable() {
                 @Override public void run() {
                     final String json = scanApps();
                     runOnUiThread(new Runnable() {
@@ -145,7 +152,9 @@ public class MainActivity extends Activity {
                         }
                     });
                 }
-            }).start();
+            });
+            t.setPriority(Thread.MIN_PRIORITY + 2);
+            t.start();
         }
 
         private void addEntry(JSONArray out, Set<String> seenExact,
@@ -405,9 +414,36 @@ public class MainActivity extends Activity {
     // Pre-chauffe le scan des applis hors du fil JS : la page ne bloque pas dessus.
     private void prewarmScan() {
         if (bridge == null) return;
-        new Thread(new Runnable() {
+        Thread t = new Thread(new Runnable() {
             @Override public void run() { bridge.scanApps(); }
-        }).start();
+        });
+        t.setPriority(Thread.MIN_PRIORITY + 2);
+        t.start();
+    }
+
+    // Demande le mode d'affichage le plus rapide (120 Hz sur le Fold8) :
+    // sans ca, Android peut plafonner la WebView a 60 Hz en mode adaptatif.
+    private void request120Hz(Window window) {
+        try {
+            WindowManager.LayoutParams lp = window.getAttributes();
+            lp.preferredRefreshRate = 120f;
+            Display display = getWindowManager().getDefaultDisplay();
+            if (display != null) {
+                Display.Mode current = display.getMode();
+                Display.Mode best = null;
+                for (Display.Mode mode : display.getSupportedModes()) {
+                    if (mode.getPhysicalWidth() == current.getPhysicalWidth()
+                            && mode.getPhysicalHeight() == current.getPhysicalHeight()
+                            && mode.getRefreshRate() > 60f
+                            && (best == null || mode.getRefreshRate() > best.getRefreshRate())) {
+                        best = mode;
+                    }
+                }
+                if (best != null) lp.preferredDisplayModeId = best.getModeId();
+            }
+            window.setAttributes(lp);
+        } catch (Exception ignored) {
+        }
     }
 
     @Override
