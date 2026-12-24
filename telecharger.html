@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Télécharger Mes IA v1.0</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0b0e17; color: #f2f4ff;
+         display: flex; flex-direction: column; align-items: center; justify-content: center;
+         min-height: 100vh; margin: 0; padding: 24px; box-sizing: border-box; text-align: center; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  p { color: #aab3d6; max-width: 420px; line-height: 1.5; }
+  button { background: #8b5cf6; color: white; border: 0; border-radius: 16px;
+           font-size: 20px; font-weight: 700; padding: 18px 28px; margin: 20px 0 8px;
+           cursor: pointer; box-shadow: 0 12px 32px rgba(139,92,246,.45); }
+  button:active { transform: scale(.97); }
+  #etat { min-height: 24px; font-size: 15px; }
+  ol { text-align: left; color: #aab3d6; line-height: 1.7; padding-left: 22px; }
+</style>
+</head>
+<body>
+  <h1>Mes IA v1.0</h1>
+  <p>Toutes tes IA au même endroit, juste les logos, un toucher pour ouvrir.</p>
+  <button id="btn" type="button">📱 Télécharger l'APK</button>
+  <p id="etat">Préparation du téléchargement…</p>
+  <ol>
+    <li>Touche le bouton, le fichier <b>Mes-IA-v1.0.apk</b> se télécharge.</li>
+    <li>Ouvre le fichier téléchargé sur ton téléphone Android.</li>
+    <li>Autorise l'installation si Android le demande, puis lance <b>Mes IA</b>.</li>
+  </ol>
+  <p>Android 8.0 ou plus récent, aucun compte requis.<br>
+     Code source : <a style="color:#8b5cf6" href="https://github.com/momologangame-code/mes-ia">github.com/momologangame-code/mes-ia</a></p>
+<script>
+(function () {
+  var SOURCE = 'https://raw.githubusercontent.com/momologangame-code/mes-ia/main/releases/Mes-IA-v1.0.apk.b64';
+  var etat = document.getElementById('etat');
+  var btn = document.getElementById('btn');
+  var blobUrl = null;
+
+  function preparer() {
+    etat.textContent = 'Préparation du téléchargement…';
+    return fetch(SOURCE).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (b64) {
+      var propre = b64.replace(/\s+/g, '');
+      var binaire = atob(propre);
+      var octets = new Uint8Array(binaire.length);
+      for (var i = 0; i < binaire.length; i++) octets[i] = binaire.charCodeAt(i);
+      var blob = new Blob([octets], { type: 'application/vnd.android.package-archive' });
+      if (blobUrl) URL.revokeObjectURL(blobUrl);
+      blobUrl = URL.createObjectURL(blob);
+      etat.textContent = 'Prêt : touche le bouton pour télécharger.';
+      return blobUrl;
+    });
+  }
+
+  function telecharger() {
+    var lancer = function (url) {
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'Mes-IA-v1.0.apk';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      etat.textContent = 'Téléchargement lancé, ouvre ensuite le fichier Mes-IA-v1.0.apk.';
+    };
+    if (blobUrl) { lancer(blobUrl); return; }
+    preparer().then(lancer).catch(function () {
+      etat.textContent = 'Échec de la préparation, vérifie ta connexion et retouche le bouton.';
+    });
+  }
+
+  btn.addEventListener('click', telecharger);
+  preparer().catch(function () {
+    etat.textContent = 'Touche le bouton pour télécharger.';
+  });
+})();
+</script>
+</body>
+</html>
