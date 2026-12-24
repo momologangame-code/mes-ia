@@ -1,5 +1,7 @@
 # Mes IA
 
+> **Mes IA réunit toutes tes IA au même endroit : juste les logos, un tap ouvre l'application. C'est automatique : les IA installées sur ton téléphone sont détectées et ajoutées toutes seules, et retirées toutes seules si tu les désinstalles. Rien à configurer.**
+
 ![Version](https://img.shields.io/badge/version-1.0-8b5cf6)
 ![Plateforme](https://img.shields.io/badge/Android-8.0%2B-3ddc84)
 ![Licence](https://img.shields.io/badge/licence-MIT-blue)
