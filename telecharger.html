@@ -57,6 +57,7 @@
   } else {
     etat.textContent = 'Si le bouton ne télécharge rien dans cette application, touche « ouvrir dans Chrome » puis le bouton de téléchargement.';
   }
+  document.getElementById('chrome').href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
   dl.addEventListener('click', function () {
     etat.textContent = 'Téléchargement lancé : ouvre ensuite le fichier Mes-IA-v1.1.apk. Si rien ne se passe, touche « ouvrir dans Chrome » et réessaie.';
   });
