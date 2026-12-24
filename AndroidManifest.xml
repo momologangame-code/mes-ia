@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.logima.mesia"
+    android:versionCode="51"
+    android:versionName="1.0">
+
+    <uses-sdk
+        android:minSdkVersion="26"
+        android:targetSdkVersion="34" />
+
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <queries>
+        <package android:name="com.facebook.aura" />
+        <package android:name="com.openai.chatgpt" />
+        <package android:name="com.anthropic.claude" />
+        <package android:name="com.lemon.lvoverseas" />
+        <package android:name="com.google.android.apps.bard" />
+        <package android:name="com.microsoft.copilot" />
+        <package android:name="ai.perplexity.app.android" />
+        <package android:name="com.deepseek.chat" />
+        <package android:name="com.canva.editor" />
+        <package android:name="notion.id" />
+        <package android:name="ai.character.app" />
+        <package android:name="com.quora.poe" />
+        <package android:name="ai.x.grok" />
+        <package android:name="ai.mistral.chat" />
+        <package android:name="ai.x.grok.bot" />
+        <package android:name="com.facebook.stella" />
+        <package android:name="ai.qwenlm.chat.android" />
+        <package android:name="com.tongyi.intl" />
+        <package android:name="com.moonshot.kimichat" />
+        <package android:name="app.theonechat.onechatai" />
+        <package android:name="com.pixverseai.pixverse" />
+        <package android:name="kling.ai.video.chat" />
+        <package android:name="com.runwayml.prod" />
+        <package android:name="ai.hailuo.video" />
+        <package android:name="com.hailuoai.video" />
+        <package android:name="ai.leonardo.leonardo" />
+        <package android:name="com.suno.android" />
+        <package android:name="io.elevenlabs.coreapp" />
+        <package android:name="com.kwai.kling" />
+        <package android:name="com.onechat.aipaywall" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:label="Mes IA"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:allowBackup="true"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="false"
+        android:hardwareAccelerated="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboardHidden|uiMode"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

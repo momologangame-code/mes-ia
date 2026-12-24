@@ -1,0 +1,20 @@
+# Signature : ne jamais publier de clé
+*.keystore
+*.jks
+keystore.properties
+
+# Builds
+build/
+*.apk
+*.apk.idsig
+*.aab
+
+# Système et éditeurs
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Divers
+node_modules/
+*.log

@@ -1,0 +1,107 @@
+# Mes IA
+
+![Version](https://img.shields.io/badge/version-1.0-8b5cf6)
+![Plateforme](https://img.shields.io/badge/Android-8.0%2B-3ddc84)
+![Licence](https://img.shields.io/badge/licence-MIT-blue)
+![Open source](https://img.shields.io/badge/open%20source-oui-22c55e)
+
+**Toutes tes IA au même endroit.** Mes IA réunit tes assistants et outils d'intelligence artificielle dans une grille épurée : juste les logos, leur nom en dessous, et un toucher pour ouvrir l'application installée ou le site.
+
+L'application est née d'une idée simple : ne plus chercher ses IA dans le tiroir d'applications. On ouvre Mes IA, on touche un logo, on y est.
+
+## Fonctionnalités
+
+| Fonctionnalité | Description |
+| --- | --- |
+| Grille épurée | Logos en 3D, nom en dessous, aucun texte inutile |
+| 45 logos dessinés | 33 IA connues et 12 motifs, chacun avec ses détails et son animation propre |
+| Détection automatique | Les applications d'IA installées sur le téléphone sont retrouvées et ajoutées toutes seules, avec le bon logo |
+| Désinstallation détectée | Une IA désinstallée voit sa tuile retirée automatiquement ; réinstallée, elle revient |
+| Ouverture intelligente | L'application installée s'ouvre en priorité, le site sert de secours |
+| Gravité lunaire | Quand on glisse vers le haut ou le bas, les logos pivotent en 3D comme accrochés par le haut, au ralenti comme sur la Lune |
+| Motion design | Tuiles en relief, flash et explosion de particules au toucher, animations internes de chaque logo |
+| Son mécanique | Un vrai « thock » de clavier mécanique synthétisé au toucher, désactivable |
+| Retour haptique | Petite vibration discrète au toucher, liée au bouton son |
+| Recherche rapide | Apparaît automatiquement quand la grille dépasse 12 IA |
+| Ajout personnalisé | Ajoute tes propres IA : nom reconnu automatiquement, bibliothèque de logos, couleurs, ou ta propre image |
+| Prompts | Sauvegarde tes prompts favoris et copie-les en un toucher |
+| Mode Modifier | Supprime ou modifie une IA, avec confirmation |
+| Hors ligne | Aucune donnée envoyée : tout reste sur le téléphone |
+
+### Logos inclus
+
+Jojo, ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, Mistral, DeepSeek, Meta AI, Qwen, Kimi, Poe, Character.AI, Hugging Face, Cursor, Creadex, PixVerse, Kling AI, CapCut, Midjourney, Runway, Pika, Luma, Hailuo, Leonardo, DALL·E, Stable Diffusion, Suno, ElevenLabs, Canva, OneChat AI, Grokbot, plus 12 motifs : étincelles, robot, cerveau, baguette, vidéo, musique, image, code, voix, globe, éclair et orbite.
+
+Chaque logo est dessiné en SVG dans le code, avec ses petits détails animés : les ciseaux de CapCut qui coupent, la baleine de DeepSeek qui souffle des gouttelettes, le M de Mistral en carrés oranges, l'hexagone de ChatGPT qui tourne, les rayons de Claude, l'anneau orbital de Jojo, et bien d'autres.
+
+### Détection automatique, en toute sécurité
+
+La détection ne retient que de vraies IA et chatbots : applications officielles de la liste, ou nom contenant un mot entier comme « AI », « IA », « chatbot » ou « GPT ». Les applications déguisées (fond d'écran, clavier, photo, antivirus…) et les applications non-IA ne sont jamais ajoutées. Une IA supprimée à la main reste supprimée ; une IA désinstallée du téléphone voit sa tuile retirée, et si elle est réinstallée plus tard, elle est retrouvée.
+
+## Installation
+
+1. Télécharge l'APK `Mes-IA-v1.0.apk` depuis les versions publiées ou compile-le toi-même (ci-dessous).
+2. Ouvre le fichier sur ton téléphone Android et autorise l'installation si Android le demande.
+3. Lance **Mes IA** : tes applications d'IA installées apparaissent automatiquement.
+
+Configuration : Android 8.0 ou plus récent. Aucun compte requis.
+
+## Compiler depuis les sources
+
+Le projet est volontairement simple : une activité Android native minimale qui affiche une page locale autonome. Pas de Gradle, pas de dépendances.
+
+Prérequis : un JDK 17 et les outils Android SDK (build-tools et plateforme android-34), avec `aapt2`, `d8`, `zipalign` et `apksigner` dans le `PATH` ou via les variables ci-dessous.
+
+```bash
+export JAVA_HOME=/chemin/vers/jdk17
+export ANDROID_BUILD_TOOLS=/chemin/vers/build-tools
+export ANDROID_JAR=/chemin/vers/platforms/android-34/android.jar
+export KEYSTORE=/chemin/vers/ton-keystore.jks
+export KEYSTORE_PASSWORD='ton-mot-de-passe'
+export KEY_PASSWORD='ton-mot-de-passe'
+./build-apk.sh
+```
+
+Le script produit `Mes-IA-v1.0.apk` à la racine du projet. La clé de signature n'est **jamais** incluse dans ce dépôt : crée ton propre keystore pour signer tes builds.
+
+## Tests
+
+Trois simulations Node vérifient la grille, la détection automatique et le comportement :
+
+```bash
+node tools/sim.js
+node tools/sim-detection.js
+node tools/sim-comportement.js
+```
+
+## Structure du projet
+
+```text
+mes-ia/
+├── AndroidManifest.xml          Déclaration Android (permissions, version)
+├── assets/
+│   └── index.html               Toute l'interface : grille, logos SVG, animations, sons, détection
+├── src/com/logima/mesia/
+│   └── MainActivity.java        Pont natif : WebView, ouverture d'applications, scan des applications installées
+├── res/values/themes.xml        Thème Android
+├── tools/                       Simulations de test (Node)
+├── build-apk.sh                 Compilation et signature de l'APK
+├── LICENSE                      Licence MIT
+└── README.md                    Ce fichier
+```
+
+## Confidentialité
+
+Mes IA ne collecte rien et n'envoie rien sur Internet. La liste de tes IA, tes prompts, tes images personnalisées et tes réglages sont stockés uniquement sur ton téléphone. La permission de voir les applications installées sert seulement à détecter tes IA et leurs désinstallations, localement.
+
+## Contribuer
+
+Les contributions sont bienvenues : nouveaux logos, nouvelles IA détectées, corrections, améliorations d'animation. Garde l'esprit du projet : épuré, logos d'abord, motion design soigné, aucun texte inutile. Ouvre une issue pour proposer une idée, ou une pull request avec tes modifications et les tests qui passent.
+
+## Licence
+
+Distribué sous licence [MIT](LICENSE). Tu peux l'utiliser, le modifier et le partager librement.
+
+---
+
+Fait avec soin, logo par logo.
