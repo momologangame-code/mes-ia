@@ -4,6 +4,7 @@
 
 ![Version](https://img.shields.io/badge/version-1.4-22c3ee)
 ![Plateforme](https://img.shields.io/badge/Android-8.0%2B-3ddc84)
+![iOS](https://img.shields.io/badge/iOS-PWA-black)
 ![Licence](https://img.shields.io/badge/licence-MIT-blue)
 ![Open source](https://img.shields.io/badge/open%20source-oui-22c55e)
 
@@ -12,6 +13,17 @@
 ### [📱 Télécharger Mes-IA-v1.4.apk](https://raw.githack.com/momologangame-code/mes-ia/6341cee21d9e3cc2c37d5af1f3419d098912ca2c/telecharger.html)
 
 Un toucher sur le lien ci-dessus ouvre la page de téléchargement, puis un toucher sur le gros bouton télécharge l'APK signé. Ouvre ensuite le fichier sur ton téléphone Android et autorise l'installation si Android le demande. Android 8.0 ou plus récent, aucun compte requis.
+
+
+## 🍎 Option iOS (iPhone)
+
+### [📱 Ouvrir Mes IA sur iPhone](https://raw.githack.com/momologangame-code/mes-ia/main/ios/index.html)
+
+Version web installable (PWA) qui dépanne sur iPhone : même DA, 45 logos dont le petit bonhomme Muse, gravité lunaire, thock, ajout manuel avec raccourcis rapides des IA populaires, recherche au-delà de 12 IA et fonctionnement hors ligne après le premier chargement.
+
+**Installation :** ouvre le lien dans **Safari**, touche **Partager**, puis **Sur l’écran d’accueil**. Mes IA apparaît ensuite comme une application, en plein écran.
+
+> Limite honnête : Apple interdit à une application ou à un site de voir quelles applications sont installées sur l’iPhone. La détection automatique et la désinstallation détectée sont donc impossibles sur iOS : la grille démarre vide et tu ajoutes tes IA en un toucher. Un toucher ouvre ensuite l’application quand iOS le permet, sinon le site de l’IA.
 
 ## 📸 Captures
 
@@ -94,6 +106,7 @@ node tools/sim-comportement.js
 ```text
 mes-ia/
 ├── AndroidManifest.xml          Déclaration Android (permissions, version)
+├── ios/                         Version iPhone PWA (index, manifest, service worker, icône)
 ├── assets/
 │   └── index.html               Toute l'interface : grille, logos SVG, animations, sons, détection
 ├── src/io/github/momologangame/mesia/

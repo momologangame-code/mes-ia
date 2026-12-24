@@ -1,0 +1,20 @@
+{
+  "name": "Mes IA",
+  "short_name": "Mes IA",
+  "description": "Toutes tes IA au même endroit sur iPhone : logos animés, ajout manuel, ouverture en un toucher.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0e17",
+  "theme_color": "#0b0e17",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
