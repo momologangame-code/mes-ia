@@ -432,5 +432,15 @@ check('v5.5 grand scan aucun bloque', !r.names.some(n=>/snapchat|whatsapp|instag
   check('v1.2 Muse URL/package connus', rr.ctx.KNOWN_URLS.muse==='https://muse.ai' && rr.ctx.KNOWN_PKGS['com.facebook.aura']==='muse');
 })();
 
+// v1.3 : logo Muse petit bonhomme DA Mes IA, aucun Jojo, grille vide auto
+(function(){
+  const fs=require('fs');
+  const html=fs.readFileSync(__dirname+'/../assets/index.html','utf8');
+  check('v1.3 logo Muse petit bonhomme (yeux/joue/sourire/etoile)', html.includes('blink-eye') && html.includes('g-bob') && html.includes('M20 27.8c2.4 2.2 5.6 2.2 8 0'));
+  check('v1.3 aucun Jojo dans la version publique', !/jojo/i.test(html));
+  const rr=runScenario({}, []);
+  check('v1.3 grille vide automatique sans app', rr.names.length===0, rr.names.join(','));
+})();
+
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUT PASSE');
 process.exit(fails ? 1 : 0);
