@@ -294,7 +294,7 @@
   .meridian{ transform-box:fill-box; transform-origin:center; animation:meridian 7s linear infinite; }
   @keyframes meridian{ from{transform:rotateY(0);} to{transform:rotateY(360deg);} }
   .anim-grok,.anim-onechat,.anim-creadex,.anim-kimi,.anim-canva,.anim-brain,.anim-wand,.anim-music,.anim-mic{ animation:sway52 5.2s ease-in-out infinite; }
-  .anim-gemini,.anim-copilot,.anim-meta,.anim-stability,.anim-sparkles{ animation:gemini-wobble 6s ease-in-out infinite alternate; }
+  .anim-muse,.anim-gemini,.anim-copilot,.anim-meta,.anim-stability,.anim-sparkles{ animation:gemini-wobble 6s ease-in-out infinite alternate; }
   .anim-perplexity{ animation:breathe 5.4s ease-in-out infinite; }
   .anim-qwen{ animation:swing 4.8s ease-in-out infinite; transform-origin:50% 32%; }
   @keyframes swing{ 0%,100%{transform:rotate(-6.5deg);} 50%{transform:rotate(6.5deg);} }
@@ -386,8 +386,9 @@
 /* ===== Version publique : grille vide au départ, détection automatique des IA installées ===== */
 var SEED_AIS = [];
 var SEED_PROMPTS = [];
-/* ===== Bibliothèque de logos (44 : 32 IA + 12 motifs) ===== */
+/* ===== Bibliothèque de logos (45 : 33 IA + 12 motifs) ===== */
 var KNOWN = [
+  ["muse","Muse","#8b5cf6",["muse","museai","metamuse"]],
   ["chatgpt","ChatGPT","#34d399",["chatgpt","openai"]],
   ["claude","Claude","#f59e0b",["claude","anthropic","claudebyanthropic","anthropicclaude"]],["gemini","Gemini","#60a5fa",["gemini","bard","googlegemini"]],
   ["grok","Grok","#e2e8f0",["grok","xai","xaigrok"]],["grokbot","Grokbot","#e2e8f0",["grokbot"]],
@@ -419,6 +420,7 @@ var PALETTE = ["#8b5cf6","#22d3ee","#60a5fa","#34d399","#a3e635","#fbbf24","#f59
 function rays(n,r1,r2){ var s=""; for(var i=0;i<n;i++){ var a=i*2*Math.PI/n; s+='<line x1="'+(24+r1*Math.cos(a)).toFixed(1)+'" y1="'+(24+r1*Math.sin(a)).toFixed(1)+'" x2="'+(24+r2*Math.cos(a)).toFixed(1)+'" y2="'+(24+r2*Math.sin(a)).toFixed(1)+'"/>'; } return s; }
 var STAR='<path d="M24 5 L28.5 19.5 L43 24 L28.5 28.5 L24 43 L19.5 28.5 L5 24 L19.5 19.5 Z"/>';
 var GLYPHS = {
+  muse:'<g class="g-breathe" fill="currentColor" stroke="none"><path d="M24 3.5c1.55 11.1 9.4 18.95 20.5 20.5C33.4 25.55 25.55 33.4 24 44.5 22.45 33.4 14.6 25.55 3.5 24 14.6 22.45 22.45 14.6 24 3.5Z"/><path fill="#fff" opacity=".28" d="M24 3.5c.8 5.7 3.2 10.4 7.2 14.1C27.3 16.2 25 13.2 24 3.5Z"/></g><circle class="g-pulse" cx="24" cy="24" r="2.5" fill="#fff" stroke="none"/><path class="g-twinkle" style="animation-delay:.7s" fill="currentColor" stroke="none" d="M40.5 5.2c.54 2.46 2.46.54 3 3-2.46.54-.54 2.46-3 3-.54-2.46-2.46-.54-3-3 2.46-.54.54-2.46 3-3Z"/><circle class="pix" cx="8" cy="39" r="1.8" fill="currentColor" stroke="none" opacity=".65"/>',
   chatgpt:'<g class="g-spin30" fill="none" stroke-width="4" stroke-linecap="round"><path d="M16.5 11 24 6.8 31.5 11v8.5" transform="rotate(0 24 24)"/><path d="M16.5 11 24 6.8 31.5 11v8.5" transform="rotate(60 24 24)"/><path d="M16.5 11 24 6.8 31.5 11v8.5" transform="rotate(120 24 24)"/><path d="M16.5 11 24 6.8 31.5 11v8.5" transform="rotate(180 24 24)"/><path d="M16.5 11 24 6.8 31.5 11v8.5" transform="rotate(240 24 24)"/><path d="M16.5 11 24 6.8 31.5 11v8.5" transform="rotate(300 24 24)"/></g><path class="g-spin-rev" d="M24 17.2 29.9 20.6v6.8L24 30.8l-5.9-3.4v-6.8Z" fill="none" stroke-width="1.8" opacity=".35"/><circle class="g-pulse" cx="24" cy="24" r="2.4" fill="currentColor" stroke="none"/><g class="orbit-around"><circle cx="40.5" cy="24" r="2.1" fill="currentColor" stroke="none" opacity=".85"/></g><path class="g-twinkle" style="animation-delay:0.5s" opacity="0.8" fill="currentColor" stroke="none" d="M40 5.3c0.58 2.62 2.62 0.58 3.2 3.2c-2.62 0.58 -0.58 2.62 -3.2 3.2c-0.58 -2.62 -2.62 -0.58 -3.2 -3.2c2.62 -0.58 0.58 -2.62 3.2 -3.2Z"/>',
   claude:'<g class="g-spin-rev40" fill="currentColor" stroke="none"><path d="M24 24 21.6 8.6Q24 5.6 26.4 8.6Z" transform="rotate(0 24 24)"/><path d="M24 24 22.1 11.4Q24 9 25.9 11.4Z" transform="rotate(30 24 24)"/><path d="M24 24 21.6 8.6Q24 5.6 26.4 8.6Z" transform="rotate(60 24 24)"/><path d="M24 24 22.1 11.4Q24 9 25.9 11.4Z" transform="rotate(90 24 24)"/><path d="M24 24 21.6 8.6Q24 5.6 26.4 8.6Z" transform="rotate(120 24 24)"/><path d="M24 24 22.1 11.4Q24 9 25.9 11.4Z" transform="rotate(150 24 24)"/><path d="M24 24 21.6 8.6Q24 5.6 26.4 8.6Z" transform="rotate(180 24 24)"/><path d="M24 24 22.1 11.4Q24 9 25.9 11.4Z" transform="rotate(210 24 24)"/><path d="M24 24 21.6 8.6Q24 5.6 26.4 8.6Z" transform="rotate(240 24 24)"/><path d="M24 24 22.1 11.4Q24 9 25.9 11.4Z" transform="rotate(270 24 24)"/><path d="M24 24 21.6 8.6Q24 5.6 26.4 8.6Z" transform="rotate(300 24 24)"/><path d="M24 24 22.1 11.4Q24 9 25.9 11.4Z" transform="rotate(330 24 24)"/></g><circle class="dash-spin" cx="24" cy="24" r="20.5" fill="none" stroke-width="2" stroke-dasharray="2.5 4.8" opacity=".55"/><circle class="g-pulse" cx="24" cy="24" r="2.5" fill="#fff" stroke="none" opacity=".9"/><g class="orbit-around"><circle cx="44.5" cy="24" r="2" fill="currentColor" stroke="none" opacity=".9"/></g>',
   gemini:'<path class="g-breathe" fill="currentColor" stroke="none" d="M23 6c.9 10.6 6.8 16.5 17.4 17.4C29.8 24.3 23.9 30.2 23 40.8 22.1 30.2 16.2 24.3 5.6 23.4 16.2 22.5 22.1 16.6 23 6Z"/><path fill="#fff" stroke="none" opacity=".16" d="M23 6c-.9 10.6-6.8 16.5-17.4 17.4C16.2 24.3 22.1 30.2 23 40.8Z"/><circle class="g-pulse" cx="23" cy="23.4" r="2.3" fill="#fff" stroke="none" opacity=".9"/><path class="g-twinkle" style="animation-delay:0.8s" fill="currentColor" stroke="none" d="M41 37.6c0.61 2.79 2.79 0.61 3.4 3.4c-2.79 0.61 -0.61 2.79 -3.4 3.4c-0.61 -2.79 -2.79 -0.61 -3.4 -3.4c2.79 -0.61 0.61 -2.79 3.4 -3.4Z"/><path class="g-twinkle" style="animation-delay:1.4s" opacity="0.7" fill="currentColor" stroke="none" d="M7.5 5.9c0.47 2.13 2.13 0.47 2.6 2.6c-2.13 0.47 -0.47 2.13 -2.6 2.6c-0.47 -2.13 -2.13 -0.47 -2.6 -2.6c2.13 -0.47 0.47 -2.13 2.6 -2.6Z"/>',
@@ -1275,7 +1277,7 @@ render();
 
 /* ===== Détection automatique des IA du téléphone ===== */
 var KNOWN_URLS = {
-  chatgpt:"https://chatgpt.com", claude:"https://claude.ai",
+  muse:"https://muse.ai", chatgpt:"https://chatgpt.com", claude:"https://claude.ai",
   gemini:"https://gemini.google.com", grok:"https://grok.com", copilot:"https://copilot.microsoft.com",
   perplexity:"https://www.perplexity.ai", mistral:"https://chat.mistral.ai", deepseek:"https://chat.deepseek.com",
   meta:"https://www.meta.ai", qwen:"https://chat.qwen.ai", kimi:"https://www.kimi.com", poe:"https://poe.com",
@@ -1287,7 +1289,7 @@ var KNOWN_URLS = {
   elevenlabs:"https://elevenlabs.io", canva:"https://www.canva.com", creadex:"https://creadex.fr"
 };
 var KNOWN_PKGS = {
-  "com.openai.chatgpt":"chatgpt","com.anthropic.claude":"claude",
+  "com.facebook.aura":"muse", "com.openai.chatgpt":"chatgpt","com.anthropic.claude":"claude",
   "com.google.android.apps.bard":"gemini","ai.x.grok":"grok","ai.x.grok.bot":"grokbot",
   "com.microsoft.copilot":"copilot","ai.perplexity.app.android":"perplexity",
   "ai.mistral.chat":"mistral","com.deepseek.chat":"deepseek","com.facebook.stella":"meta",

@@ -106,16 +106,16 @@ const k = r.ctx.knownKeyForName;
  ['Kling AI', 'kling'], ['Snapchat', null], ['WhatsApp', null], ['Instagram', null],
  ['Microsoft', null], ['Microsoft Teams', null], ['Microsoft Copilot', 'copilot'],
  ['Eleven', null], ['ElevenLabs', 'elevenlabs'], ['Stable', null],
- ['GPT', null], ['Hugging', null]
+ ['GPT', null], ['Hugging', null], ['Muse', 'muse'], ['Muse AI', 'muse'], ['Museum', null]
 ].forEach(([name, want]) => check('nom "' + name + '" -> ' + want, k(name) === want, String(k(name))));
 
 // 5. Catalogue 45 logos, tous avec glyphe
-check('44 logos (32 IA + 12 motifs)', r.ctx.KNOWN.length === 32 && r.ctx.MOTIFS.length === 12,
+check('45 logos (33 IA + 12 motifs)', r.ctx.KNOWN.length === 33 && r.ctx.MOTIFS.length === 12,
   r.ctx.KNOWN.length + '+' + r.ctx.MOTIFS.length);
 const missing = r.ctx.KNOWN.concat(r.ctx.MOTIFS).filter(e => !r.ctx.glyph(e[0])).map(e => e[0]);
 check('tous les glyphes présents', missing.length === 0, missing.join(','));
-check('ordre catalogue (Grokbot 5e, OneChat 15e)',
-  r.ctx.KNOWN[4][0] === 'grokbot' && r.ctx.KNOWN[14][0] === 'onechat',
+check('ordre catalogue (Muse 1re, Grokbot 6e, OneChat 16e)',
+  r.ctx.KNOWN[0][0] === 'muse' && r.ctx.KNOWN[5][0] === 'grokbot' && r.ctx.KNOWN[15][0] === 'onechat',
   r.ctx.KNOWN.map(e => e[0]).join(','));
 
 // 6. v4.7 : supprimee reste supprimee malgre label variante / autre pkg ; DeepSeek revient
@@ -242,6 +242,7 @@ check('v5.2 bloque partout dans le nom', !r.names.some(n=>/whatsapp|snapchat|ins
 
 // 12. v5.4 : toute la liste, labels reels + packages officiels
 const realApps = [
+ ['Muse','com.facebook.aura','Muse'],
  ['ChatGPT','com.openai.chatgpt','ChatGPT'],
  ['Claude','com.anthropic.claude','Claude'],['Gemini','com.google.android.apps.bard','Gemini'],
  ['Grok','ai.x.grok','Grok'],['Grok Bot','ai.x.grok.bot','Grokbot'],
@@ -412,6 +413,23 @@ check('v5.5 grand scan aucun bloque', !r.names.some(n=>/snapchat|whatsapp|instag
   ]);
   check('v5.9 deguisements translate/dico/sonnerie/stickers jamais', !r.names.some(n=>/translate|dictionary|ringtone|sticker/i.test(n)), r.names.join(','));
   check('v5.9 DeepSeek/Nova/OneChat toujours detectees', ['DeepSeek','Nova AI','OneChat AI'].every(n=>r.names.includes(n)), r.names.join(','));
+})();
+
+// v1.2 : Muse generique detectee (app d'abord, site muse.ai), bloques toujours refuses, grille vide sans app
+(function(){
+  let rr=runScenario({}, []);
+  check('v1.2 grille vide au depart', rr.names.length===0, rr.names.join(','));
+  rr=runScenario({}, [
+    {label:'Muse',pkg:'com.facebook.aura',l:1,e:1},
+    {label:'Snapchat',pkg:'com.snapchat.android',l:1,e:1},
+    {label:'WhatsApp',pkg:'com.whatsapp',l:1,e:1},
+    {label:'Instagram',pkg:'com.instagram.android',l:1,e:1},
+    {label:'Xiaomi Home',pkg:'com.xiaomi.smarthome',l:1,e:1}
+  ]);
+  const muse=rr.ais.find(a=>a.name==='Muse');
+  check('v1.2 Muse detectee bon logo/package/site', !!muse && muse.logo==='muse' && muse.pkg==='com.facebook.aura' && muse.url==='https://muse.ai', JSON.stringify(muse));
+  check('v1.2 Snapchat/WhatsApp/Instagram/Xiaomi jamais', !rr.names.some(n=>/snapchat|whatsapp|instagram|xiaomi/i.test(n)), rr.names.join(','));
+  check('v1.2 Muse URL/package connus', rr.ctx.KNOWN_URLS.muse==='https://muse.ai' && rr.ctx.KNOWN_PKGS['com.facebook.aura']==='muse');
 })();
 
 console.log(fails ? '\n' + fails + ' ÉCHEC(S)' : '\nTOUT PASSE');
