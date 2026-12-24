@@ -13,6 +13,12 @@
 
 Un toucher sur le lien ci-dessus ouvre la page de téléchargement, puis un toucher sur le gros bouton télécharge l'APK signé. Ouvre ensuite le fichier sur ton téléphone Android et autorise l'installation si Android le demande. Android 8.0 ou plus récent, aucun compte requis.
 
+## 📸 Captures
+
+| La grille, juste les logos | Bibliothèque de 45 logos | Gravité lunaire au glissement |
+| --- | --- | --- |
+| ![Grille principale de Mes IA : les logos des IA détectées automatiquement, nom en dessous, un toucher pour ouvrir](docs/screenshots/grille.svg) | ![Écran Ajouter une IA : bibliothèque de logos dessinés, couleurs et image personnalisée](docs/screenshots/bibliotheque-logos.svg) | ![Gravité lunaire : quand on glisse, les logos pivotent en 3D comme accrochés par le haut](docs/screenshots/gravite-lunaire.svg) |
+
 **Toutes tes IA au même endroit.** Mes IA réunit tes assistants et outils d'intelligence artificielle dans une grille épurée : juste les logos, leur nom en dessous, et un toucher pour ouvrir l'application installée ou le site.
 
 L'application est née d'une idée simple : ne plus chercher ses IA dans le tiroir d'applications. On ouvre Mes IA, on touche un logo, on y est.
