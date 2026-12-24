@@ -432,7 +432,7 @@ check('v5.5 grand scan aucun bloque', !r.names.some(n=>/snapchat|whatsapp|instag
   check('v1.2 Muse URL/package connus', rr.ctx.KNOWN_URLS.muse==='https://muse.ai' && rr.ctx.KNOWN_PKGS['com.facebook.aura']==='muse');
 })();
 
-// v1.3 : logo Muse petit bonhomme DA Mes IA, aucun Jojo, grille vide auto
+// v1.3 : logo Muse petit bonhomme DA Mes IA, aucun nom prive, grille vide auto
 (function(){
   const fs=require('fs');
   const html=fs.readFileSync(__dirname+'/../assets/index.html','utf8');
