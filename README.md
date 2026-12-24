@@ -9,7 +9,7 @@
 
 ## ⬇️ Télécharger l'application
 
-### [📱 Télécharger Mes-IA-v1.2.apk](https://raw.githack.com/momologangame-code/mes-ia/d7eabc87638bd5c1d7f68a7c1ceaa70c04e7b31b/telecharger.html)
+### [📱 Télécharger Mes-IA-v1.2.apk](https://raw.githack.com/momologangame-code/mes-ia/f4f632a10ddfd3adab6edcf1c4b4c82e4447e13f/telecharger.html)
 
 Un toucher sur le lien ci-dessus ouvre la page de téléchargement, puis un toucher sur le gros bouton télécharge l'APK signé. Ouvre ensuite le fichier sur ton téléphone Android et autorise l'installation si Android le demande. Android 8.0 ou plus récent, aucun compte requis.
 
@@ -55,7 +55,7 @@ La détection ne retient que de vraies IA et chatbots : applications officielles
 
 ## Installation
 
-1. Télécharge l'APK en un toucher : [Mes-IA-v1.2.apk](https://raw.githack.com/momologangame-code/mes-ia/d7eabc87638bd5c1d7f68a7c1ceaa70c04e7b31b/telecharger.html) (ou compile-le toi-même, ci-dessous).
+1. Télécharge l'APK en un toucher : [Mes-IA-v1.2.apk](https://raw.githack.com/momologangame-code/mes-ia/f4f632a10ddfd3adab6edcf1c4b4c82e4447e13f/telecharger.html) (ou compile-le toi-même, ci-dessous).
 2. Ouvre le fichier sur ton téléphone Android et autorise l'installation si Android le demande.
 3. Lance **Mes IA Public** (étoile cyan) : la grille démarre vide et se remplit toute seule avec tes applications d'IA installées, détectées automatiquement.
 
